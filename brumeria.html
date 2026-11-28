@@ -652,7 +652,7 @@
       <div class="opt"><span>Graphismes</span><span class="qualChips"><button class="smallBtn" data-q2="haute">Max</button> <button class="smallBtn" data-q2="normale">Haute</button> <button class="smallBtn" data-q2="eco">Économie</button></span></div>
       <div class="optSec">📦 Jeu et compte</div>
       <div class="opt"><span>📜 Nouveautés</span><button class="smallBtn" id="newsOpt">Voir</button></div>
-      <div class="opt"><span>🔄 Version <b>v77</b></span><button class="smallBtn" id="updBtn">Mettre à jour</button></div>
+      <div class="opt"><span>🔄 Version <b>v78</b></span><button class="smallBtn" id="updBtn">Mettre à jour</button></div>
       <div class="opt"><span>🔑 Code de compte <b id="acctCode" class="acctCode"></b></span><span><button class="smallBtn" id="sendBtn">Envoyer</button> <button class="smallBtn" id="recvBtn">Récupérer</button></span></div>
       <div class="opt"><span>☁️ Sauvegarde en ligne <small id="cloudInfo" style="color:#9a98ad"></small></span><span><button class="smallBtn" id="cloudBtn">Ma clé</button> <button class="smallBtn" id="cloudGet">Récupérer</button></span></div>
       <div class="opt"><span>🛟 Sauvegardes de secours</span><button class="smallBtn" id="bakBtn">Voir</button></div>
@@ -662,7 +662,7 @@
       <div class="optSec">⚙️ Autre</div>
       <div class="opt"><span>📘 Tutoriel</span><button class="smallBtn" id="tutoAgain">Revoir</button></div>
       <div class="opt"><span>Recommencer à zéro</span><button class="smallBtn danger" id="resetBtn">Effacer</button></div>
-      <p style="font-size:12px;color:#777;text-align:center;margin-top:14px">Brumeria v77 — sauvegarde automatique</p>
+      <p style="font-size:12px;color:#777;text-align:center;margin-top:14px">Brumeria v78 — sauvegarde automatique</p>
     </div>
   </div>
   </div>
@@ -685,7 +685,7 @@
     </div>
   </div>
   <div id="tsLore"><b id="tsLoreTitle"></b><span id="tsLoreTxt"></span></div>
-  <div class="tsVer">v77</div></div>
+  <div class="tsVer">v78</div></div>
 <div id="clanPanel"><div id="custBox"><div id="custHead">🛡️ Clan</div><button id="clanClose" aria-label="Fermer">✕</button><div id="clanBody" style="overflow-y:auto;padding:6px 14px 10px"></div></div></div>
 <div id="custPanel"><div id="custBox"><div id="custHead">👤 Ton chasseur</div><button id="custClose" aria-label="Fermer">✕</button><div id="custPrevWrap"><canvas id="custPrev"></canvas></div><div id="custBody"></div><button id="custDone">Terminé</button></div></div>
 <div id="arMenu"><div id="arMenuBox"><div class="arHead">⚔️ Arène de Brume</div><button id="arMenuClose" aria-label="Fermer">✕</button><div id="arMenuBody"></div></div></div>
@@ -825,7 +825,7 @@ const RARITY = [
   { name: "Divin",      mult: 25,  chance: 0,    hard: 0 }       // uniquement par les événements
 ];
 const R_DIAM = 4, R_EMER = 5, R_MYTH = 7, R_DIV = 8;
-const rarCh = i => S.diff ? RARITY[i].hard : RARITY[i].chance * ((S.mode || 0) === 1 && i >= 3 ? 1.6 : 1); // Moyen : +60 % de chances pour les raretés hautes
+const rarCh = i => (S.diff ? RARITY[i].hard * (i >= 3 && (S.mode || 0) >= 3 ? Math.min(1.5, 1 + 0.5 * ((S.mode || 0) - 2)) : 1) : RARITY[i].chance * ((S.mode || 0) === 1 ? (i >= 3 ? 1.6 : i === 2 ? 1.3 : 1) : 1)) * (i >= 2 ? 1 + 0.03 * zoneIdx(S.level) : 1); // v78 : chances propres à chaque mode + bonus de zone
 const RTXT = ["#ddd", "#6cc0f5", "#c39bff", "#ffc93c", "#c8f8ff", "#3cf09a", "#5b8cff", "#ff5a6a", "#fff2b0"];
 /* --- panoplies : chacune booste une classe --- */
 const SETS = {
@@ -1009,12 +1009,12 @@ function eqBonus(stat) {
   return b;
 }
 const P = {
-  atk:  () => atkFrom(S.upg.atk) * (1 + eqBonus("atk") / 100) * (1 + 0.25 * S.pupg.patk) * (1 + 0.15 * T("g1")) * (1 + 0.2 * T("g5")) * (1 + petPv("atk") / 100) * (1 + bestStars() / 100) * CL().atk * (setOn("spectre", 2) ? 1.2 : 1) * (setOn("rodeur", 4) ? 1.25 : 1) * (setOn("arcaniste", 2) ? 1.2 : 1) * (setOn("arcaniste", 6) ? 1.4 : 1) * (1 + gemSum("atk") / 100) * (frenzyT > 0 ? 3 : 1) * (buffOn("rage") ? SKILLS.rage.power(T("rage")) : 1) * hlvB() * (1 + accSum("atk") / 100) * rPow("atk"),
+  atk:  () => atkFrom(S.upg.atk) * (1 + eqBonus("atk") / 100) * (1 + 0.25 * S.pupg.patk) * (1 + 0.15 * T("g1")) * (1 + 0.2 * T("g5")) * (1 + petPv("atk") / 100) * (1 + bestStars() / 100) * CL().atk * (setOn("spectre", 2) ? 1.2 : 1) * (setOn("rodeur", 4) ? 1.25 : 1) * (setOn("arcaniste", 2) ? 1.2 : 1) * (setOn("arcaniste", 6) ? 1.4 : 1) * (1 + gemSum("atk") / 100) * (frenzyT > 0 ? 5 : 1) * (buffOn("rage") ? SKILLS.rage.power(T("rage")) : 1) * hlvB() * (1 + accSum("atk") / 100) * rPow("atk"),
   maxHp:() => hpFrom(S.upg.hp) * (1 + 0.1 * A2("a5")) * (1 + eqBonus("hp") / 100) * (1 + 0.25 * S.pupg.php) * (1 + 0.15 * T("d1")) * (1 + 0.2 * T("d6")) * (1 + petPv("hp") / 100) * (1 + gemSum("hp") / 100) * hlvB() * (1 + accSum("hp") / 100),
   spd:  () => spdFrom(S.upg.spd) * (1 + eqBonus("spd") / 100) * (1 + petPv("spd") / 100) * CL().spd * (setOn("rodeur", 2) ? 1.2 : 1) * (setOn("spectre", 6) ? 1.25 : 1) * (1 + affSum("spd") / 100) * (1 + gemSum("spd") / 100) * (buffOn("eclair") ? 2 : 1) * (1 + accSum("spd") / 100) * rPow("spd"),
   crit: () => { if (rCrit()) return 100; const sc = (setOn("spectre", 4) ? 10 : 0) + affSum("crit") + accSum("crit") + petPv("crit"); return Math.min(70 + 3 * T("g2") + CL().crit + sc, critFrom(S.upg.crit) + eqBonus("crit") + 3 * T("g2") + CL().crit + sc); },
   tap:  () => P.atk() * tapFrom(S.upg.tap) * (1 + (accSum("tap") + petPv("tap")) / 100) * (1 + 0.05 * A2("a6")) * rPow("tap"),
-  goldMult: () => (1 + S.upg.gold * 0.1) * (1 + 0.05 * A2("a3")) * (1 + 0.1 * A2("a15")) * (1 + eqBonus("gold") / 100) * (1 + 0.25 * S.pupg.pgold) * (1 + 0.15 * T("p1")) * (1 + 0.2 * T("p6")) * (1 + petPv("gold") / 100) * (1 + affSum("orA") / 100) * (1 + gemSum("gold") / 100) * (evWeekend() ? 2 : 1) * (frenzyT > 0 ? 2 : 1) * (Date.now() < (S.goldBoost || 0) ? 2 : 1) * (buffOn("pluie") ? SKILLS.pluie.power(T("pluie")) : 1) * (1 + accSum("gold") / 100) * rPow("gold") * 1.1 /* v62 : +10 % d'or pour tout le monde */
+  goldMult: () => (1 + S.upg.gold * 0.1) * (1 + 0.05 * A2("a3")) * (1 + 0.1 * A2("a15")) * (1 + eqBonus("gold") / 100) * (1 + 0.25 * S.pupg.pgold) * (1 + 0.15 * T("p1")) * (1 + 0.2 * T("p6")) * (1 + petPv("gold") / 100) * (1 + affSum("orA") / 100) * (1 + gemSum("gold") / 100) * (evWeekend() ? 2 : 1) * (frenzyT > 0 ? 3 : 1) * (Date.now() < (S.goldBoost || 0) ? 2 : 1) * (buffOn("pluie") ? SKILLS.pluie.power(T("pluie")) : 1) * (1 + accSum("gold") / 100) * rPow("gold") * 1.1 /* v62 : +10 % d'or pour tout le monde */
 };
 
 // Les stats du héros sont recalculées une seule fois par image (au lieu de des dizaines de fois)
@@ -1034,7 +1034,7 @@ const zoneProg = l => ((l - 1) % LPZ) / (LPZ - 1);
 /* ===== MODES (v72) : Facile → Moyen → Difficile → Cauchemar 1 → Cauchemar 2 → … =====
    S.mode = 0, 1, 2, 3, 4… · chaque mode garde son propre niveau, on passe de l'un à l'autre sans rien perdre.
    S.diff reste à 1 à partir du Difficile (objets Émeraude, Saphir, Mythique…). */
-const modeName = m => m < 3 ? ["Facile", "Moyen", "Difficile"][m] : "Cauchemar " + (m - 2);
+const modeName = m => m < 3 ? ["Facile", "Moyen", "Difficile"][m] : m === 3 && !modeLegacy(4) ? "Cauchemar" : "Cauchemar " + (m - 2);
 const modeIcon = m => ["🌿", "⚔️", "💀"][m] || "🌑";
 const modeMul = m => m <= 0 ? { hp: 1, dmg: 1, gold: 1, perles: 1 } : m === 1 ? { hp: 15, dmg: 12, gold: 6, perles: 1.5 }
   : { hp: 250 * Math.pow(8, m - 2), dmg: 180 * Math.pow(6, m - 2), gold: 40 * Math.pow(4, m - 2), perles: 3 * Math.pow(1.5, m - 2) };
@@ -1048,11 +1048,12 @@ const modeItemLv = () => [0, 400, 1000][S.mode || 0] ?? 1000 + 300 * ((S.mode ||
 const HARD = { get hp() { return modeMul(S.mode || 0).hp; }, get dmg() { return modeMul(S.mode || 0).dmg; }, get gold() { return modeMul(S.mode || 0).gold; }, get perles() { return modeMul(S.mode || 0).perles; } };
 const hardOn = () => (S.mode || 0) > 0 && !tower;
 const nightmare = () => (S.mode || 0) >= 2; // ambiance, malédictions et boss de Cauchemar dès le Difficile
-const modeOpen = m => m === 0 || !!(S.modeDone || {})[m - 1] || (m <= 2 && S.won) || (m === 3 && S.wonH);
+const modeLegacy = m => m >= 4 && ((S.mode || 0) >= m || !!(S.modeProg || {})[m]);
+const modeOpen = m => m <= 3 ? (m === 0 || !!(S.modeDone || {})[m - 1] || (m <= 2 && S.won) || (m === 3 && S.wonH)) : modeLegacy(m);
 function switchMode(m) {
   if (tower) { toast("Quitte d'abord la Tour"); return; } if (!modeOpen(m) || m === (S.mode || 0)) return;
   S.modeProg = S.modeProg || {}; S.modeProg[S.mode || 0] = { level: S.level, maxLevel: S.maxLevel };
-  const P0 = S.modeProg[m] || { level: 1, maxLevel: 1 }; S.mode = m; S.diff = m >= 2 ? 1 : 0;
+  const P0 = S.modeProg[m] || { level: 1, maxLevel: 1 }; S.mode = m; S.diff = m >= 2 ? 1 : 0; S.runSec = 0;
   S.level = P0.level; S.maxLevel = P0.maxLevel; S.kills = 0; S.auto = true; bossTimer = 0; respawn = 0; hero.dead = 0; statF++; layerKey = "";
   hero.hp = P.maxHp(); spawnMonster(); refreshAll(); save(); sfx("rare");
   modal(modeIcon(m) + " Mode " + modeName(m), "Tu passes en mode <b>" + modeName(m) + "</b>, au niveau <b>" + S.level + "</b>.<br><br>Monstres : ×" + fmt(HARD.hp) + " de vie, ×" + fmt(HARD.dmg) + " de dégâts.<br>Récompenses : ×" + fmt(HARD.gold) + " d'or, ×" + fmtDec(HARD.perles) + " Cristaux à la Renaissance." + (nightmare() ? "<br><br>🌑 Ambiance Cauchemar, <b>malédictions de zone</b> et <b>boss de Cauchemar</b> !" : "") + "<br><br>Ton niveau dans chaque mode est gardé : tu peux revenir quand tu veux.", [{ t: "C'est parti !" }]);
@@ -1067,15 +1068,16 @@ const CURSES = [
 ];
 const curse = () => nightmare() && !tower ? CURSES[(zoneIdx(S.level) + (S.mode || 0)) % CURSES.length] : null;
 const curseIs = n => { const c = curse(); return !!c && c.n === n; };
-const monHp   = l => 30 * Math.pow(1.2, l - 1) * (isBossLvl(l) ? 9 : 1) * (isZoneBoss(l) ? 1.7 : 1) * (1 + 0.6 * Math.min(1, l / 300)) * (hardOn() ? HARD.hp : 1) * modeLv(l) * (curseIs("Brume épaisse") ? 1.3 : 1);
+const monHp   = l => 30 * Math.pow(300.0, BUMP(l)) * Math.pow(1.2, Math.min(l, 600) - 1) * Math.pow(1.19, Math.max(0, l - 600)) * (isBossLvl(l) ? 9 : 1) * (isZoneBoss(l) ? 1.7 : 1) * (1 + 0.6 * Math.min(1, l / 300)) * (hardOn() ? HARD.hp : 1) * modeLv(l) * (curseIs("Brume épaisse") ? 1.3 : 1);
 // v63 : les dégâts des monstres suivent enfin la vie du chasseur (avant, ils devenaient inoffensifs après le niv. 100)
 // Au niveau où ton attaque suffit tout juste, un coup de boss ≈ 5-6 % de ta vie si tu as amélioré Force et Endurance à égalité :
 // on farme sans risque, mais les boss peuvent te tuer si tu négliges ta Vie.
-const dmgCurve = l => 8 * Math.pow(1.15, l - 1) * Math.exp(0.0295 * Math.max(0, l - 60)) * (1 + 0.5 * Math.min(1, Math.max(0, l - 60) / 120));
+const dmgCurve = l => 8 * Math.pow(1.15, l - 1) * Math.pow(1.19 / 1.2, Math.max(0, l - 600)) * Math.exp(0.0295 * Math.max(0, l - 60)) * (1 + 0.5 * Math.min(1, Math.max(0, l - 60) / 120));
 const monDmg  = l => dmgCurve(l) * (isBossLvl(l) ? 1.4 : 1) * (isZoneBoss(l) ? 1.3 : 1) * (hardOn() ? HARD.dmg : 1) * modeLv(l);
 // v70 : l'or monte plus vite après le niveau 60 (17 % avant) — sinon le prix des améliorations
 // (≈ +25 %/niveau) distançait l'or dès le niveau 200 et l'or ne servait plus à rien
-const goldCurve = l => 3 * Math.pow(1.17, Math.min(l, 60) - 1) * Math.pow(1.185, Math.max(0, l - 60)); // v71 : 20 % → 18,5 % (c'était trop facile)
+const BUMP = l => (l <= 250 ? l / 250 : Math.max(0, (600 - l) / (350)));
+const goldCurve = l => 3 * Math.pow(1.17, Math.min(l, 60) - 1) * Math.pow(1.185, Math.max(0, l - 60)) * Math.pow(3000.0, -BUMP(l)); // v71 : 20 % → 18,5 % (c'était trop facile)
 const monGoldB = l => goldCurve(l) * (isBossLvl(l) ? 12 : 1) * (isZoneBoss(l) ? 3 : 1);
 // or d'un monstre normal au dernier niveau atteint (jamais un niveau de boss, qui rapporte ×12)
 const farmGold = () => { let l = Math.max(1, S.maxLevel - 1); if (isBossLvl(l)) l--; return monGold(Math.max(1, l)); };
@@ -1214,7 +1216,7 @@ function killMonster() {
   if (wasBoss && S.level >= MAX_LEVEL) {
     bossTimer = 0; S.kills = 0; S.auto = true;
     { const m = S.mode || 0; S.modeDone = S.modeDone || {}; const first = !S.modeDone[m]; S.modeDone[m] = true; if (m === 0) S.won = true; if (m === 2) S.wonH = true;
-      if (first) { addAmes(20 + 10 * m, null); modal("🏆 Mode " + modeName(m) + " terminé !", "Tu as vaincu le <b>Dévoreur d'Étoiles</b> en mode <b>" + modeName(m) + "</b> !<br><br>+" + (20 + 10 * m) + " Âmes de Brume 👻<br><br>" + modeIcon(m + 1) + " Le mode <b>" + modeName(m + 1) + "</b> est débloqué : change de mode dans l'onglet <b>Renaissance</b>. Ton niveau dans chaque mode est gardé.", [{ t: "Génial !" }]); }
+      if (first) { addAmes(20 + 10 * m, null); modal("🏆 Mode " + modeName(m) + " terminé !", "Tu as vaincu le <b>Dévoreur d'Étoiles</b> en mode <b>" + modeName(m) + "</b> !<br><br>+" + (20 + 10 * m) + " Âmes de Brume 👻<br><br>" + (m >= 3 ? "🌑 Tu as terminé <b>Brumeria</b> dans sa difficulté la plus dure. Bravo, chasseur !" : modeIcon(m + 1) + " Le mode <b>" + modeName(m + 1) + "</b> est débloqué : change de mode dans l'onglet <b>Renaissance</b>. Ton niveau dans chaque mode est gardé."), [{ t: "Génial !" }]); }
       else toast("Boss final vaincu encore une fois !"); }
   } else if (wasBoss) {
     bossTimer = 0;
@@ -1274,11 +1276,11 @@ function rollLoot(boss, rareMon) {
   if (boss) roll *= rareMon ? 0.3 : 0.55;
   roll *= 1 - 0.1 * T("p4");           // les boss lâchent de meilleurs objets
   let acc = 0;
-  for (let i = RARITY.length - 1; i >= 0; i--) { acc += rarCh(i); if (roll < acc) { ri = i; break; } }
+  for (let i = RARITY.length - 1; i >= 0; i--) { acc += rarCh(i); if (roll < acc) { ri = i; break; } } if (boss && mon && mon.boss && !mon.tower) ri = Math.max(ri, mon.zb ? 2 : 1); // v78 : boss sans Commun, boss de zone min. Épique
   const slotKey = pick(Object.keys(SLOTS)), sl = SLOTS[slotKey], h = S.diff ? 1 : 0;
-  const base = itemBase(sl.stat, S.level + (h ? 1000 : 0));
+  const ml = modeItemLv(), base = itemBase(sl.stat, S.level + ml); // v78 : puissance du mode (Moyen +400, Cauchemar +1300…)
   const val = Math.round(base * RARITY[ri].mult * rand(0.85, 1.15));
-  const it = genAff(maybeSet({ id: S.itemId++, slot: slotKey, stat: sl.stat, rar: ri, val, lvl: S.level, h, name: pick(sl.names) + " " + pick(ADJ) }));
+  const it = genAff(maybeSet({ id: S.itemId++, slot: slotKey, stat: sl.stat, rar: ri, val, lvl: S.level, h, ml, name: pick(sl.names) + " " + pick(ADJ) }));
   S.stats.items++; countRar(ri); qProg("loot");
   if (ri >= R_DIAM) noticeItem(it);
   if (autoSellIt(it)) return;
@@ -1309,8 +1311,8 @@ function announceItem(it) {
   modal(div ? "✦ OBJET DIVIN ✦" : "Objet " + RARITY[it.rar].name + " !", '<div class="bigItem r' + it.rar + ' bg' + it.rar + '">' + sl.icon + '</div><b class="c' + it.rar + '" style="font-size:17px">' + itemName(it) + "</b><br>" + RARITY[it.rar].name + " · " + itemLine(it) +
     (it.set ? '<br><span style="color:' + SETS[it.set].color + '">' + SETS[it.set].name + "</span>" : "") + (div ? "<br><br><i style='color:#9a98ad'>Un trésor d'événement…</i>" : it.rar >= R_EMER ? "<br><br><i style='color:#9a98ad'>Une rareté du mode Difficile !</i>" : ""), [{ t: div ? "Incroyable !" : "Génial !" }]);
 }
-const sellPrice = it => Math.ceil(monGoldB(it.lvl) * (it.h ? HARD.gold : 1) * 2 * RARITY[it.rar].mult * (1 + 0.5 * T("p3")));
-const effL = it => (it.lvl || 1) + (it.h ? 1000 : 0);
+const sellPrice = it => Math.ceil(monGoldB(it.lvl) * (it.h || it.ml ? (hardOn() ? HARD.gold * modeLvG(it.lvl) : it.h ? HARD.gold : 1) : 1) * 2 * RARITY[it.rar].mult * (1 + 0.5 * T("p3")));
+const effL = it => (it.lvl || 1) + (it.ml ?? (it.h ? 1000 : 0)); // ml : bonus de niveau du mode (anciens objets : h)
 
 /* ================== ARBRE DE COMPÉTENCES ================== */
 // Compétences actives (débloquées dans l'arbre ; leur niveau = nombre de points mis dedans)
@@ -1468,22 +1470,22 @@ let liveSig = "";
 function refreshLive() {
   if (S.daily && S.daily.day !== dayKey()) { ensureDaily(); updateJournalDot(); }
   const rb = $("pReb").classList.contains("active"); if (!rb) return;
-  const sig = S.maxLevel + "";
+  const sig = S.maxLevel + "|" + Math.floor((S.runSec || 0) / 60);
   if (sig === liveSig) return; liveSig = sig; refreshReb();
 }
 
 /* ================== RENAISSANCE ================== */
-const REB_MIN = 60;
+const REB_MIN = 150; // v78 : 60 → 150 (avant 150, une Renaissance ne rapportait presque rien)
 // Plus tu vas loin avant de renaître, plus tu gagnes de Cristaux (ça grandit de plus en plus vite)
 // Cristaux : grandissent avec le niveau atteint, avec un bonus qui monte encore plus vite en fin de partie
 const rebLvlBonus = L => 1 + L / 500;     // ×1,2 au niveau 100 · ×2 au niveau 500 · ×3 au niveau 1000
-const perlesFor = L => L < REB_MIN ? 0 : Math.floor(2 * Math.pow((L - 50) / 10, 2) * rebLvlBonus(L) * (1 + 0.04 * A2("a4")) * (1 + 0.1 * A2("a15")) * (HARD.perles));
+const perlesFor = L => L < REB_MIN ? 0 : Math.floor(2 * Math.pow((L - 50) / 10, 2) * rebLvlBonus(L) * (1 + (4 - 1) * Math.max(0, Math.min(1, (400 - Math.max(L, S.best || 1)) / (400 - 60)))) * (1 + 0.04 * A2("a4")) * (1 + 0.1 * A2("a15")) * (HARD.perles));
 // Niveau de départ après une Renaissance : selon Départ rapide ET le niveau que tu avais atteint
 const startPct = () => 0.03 * S.pupg.pstart;           // jusqu'à 30 % du niveau atteint
 const rebStart = (L, modeChange) => Math.min(MAX_LEVEL - 1, Math.max(1 + 5 * S.pupg.pstart, modeChange ? 0 : Math.floor(L * startPct())) + 15 * A2("a13"));
 const PUPG = [
-  { id: "patk",   icon: "🗡️", name: "Âme guerrière",     base: 1, grow: 1.45, desc: l => "Attaque +" + l * 25 + "% → +" + (l + 1) * 25 + "%" },
-  { id: "php",    icon: "💖", name: "Cœur ancien",       base: 1, grow: 1.45, desc: l => "Vie +" + l * 25 + "% → +" + (l + 1) * 25 + "%" },
+  { id: "patk",   icon: "🗡️", name: "Âme guerrière",     base: 1, grow: 1.35, desc: l => "Attaque +" + l * 25 + "% → +" + (l + 1) * 25 + "%" },
+  { id: "php",    icon: "💖", name: "Cœur ancien",       base: 1, grow: 1.35, desc: l => "Vie +" + l * 25 + "% → +" + (l + 1) * 25 + "%" },
   { id: "pgold",  icon: "💰", name: "Fortune ancestrale", base: 2, grow: 1.5,  desc: l => "Or +" + l * 25 + "% → +" + (l + 1) * 25 + "%" },
   { id: "pstart", icon: "🚀", name: "Départ rapide",     base: 3, grow: 1.8, max: 10, desc: l => "Après une renaissance, repars à " + 3 * l + "% → " + 3 * (l + 1) + "% du niveau atteint (au moins niv. " + (1 + 5 * (l + 1)) + ")" },
   { id: "ploot",  icon: "🍀", name: "Chance",            base: 2, grow: 1.6, max: 20, desc: l => "Chance de butin +" + l * 10 + "% → +" + (l + 1) * 10 + "%" },
@@ -1495,7 +1497,7 @@ const PUPG = [
   { id: "pfb",    icon: "🌀", name: "Frappe Brume auto", base: 150000, grow: 1, max: 1, desc: l => l ? "La Frappe Brume se lance toute seule" : "La Frappe Brume se lance toute seule dès qu'elle est chargée (très cher : c'est un bonus de fin de jeu)" }
 ];
 const pCost = (u, l) => Math.ceil(u.base * Math.pow(u.grow, l));
-const ADV_MIN = 10; // Renaissances nécessaires
+const ADV_MIN = 5; // Renaissances nécessaires
 const PUPG2 = [
   { id: "a1",  icon: "🎯", name: "Œil du chasseur",    base: 40,  grow: 1.35, max: 20, desc: l => "Dégâts critiques +" + 5 * l + "% → +" + 5 * (l + 1) + "%" },
   { id: "a2",  icon: "💫", name: "Âme destructrice",   base: 40,  grow: 1.35, max: 20, desc: l => "Dégâts des compétences +" + 10 * l + "% → +" + 10 * (l + 1) + "%" },
@@ -1551,6 +1553,13 @@ function refreshPupg() {
     d.appendChild(b); list.appendChild(d);
   }
 }
+function cpmLine(g) { // v78 : Cristaux par minute de la manche, pour savoir quand renaître
+  const rm = (S.runSec || 0) / 60; if (g <= 0 || rm < 1) return "";
+  const c = g / rm, best = S.bestCpm || 0, slow = best > 0 && rm >= 5 && c < 0.7 * best;
+  return '<div class="statsBox" style="font-size:13px">⏱️ Cette manche : <b>' + (rm >= 60 ? Math.floor(rm / 60) + " h " + Math.floor(rm % 60) : Math.floor(rm)) + ' min</b> · <b style="color:#c39bff">+' + fmt(c) + " " + PERLE + " par minute</b>" +
+    (best > 0 ? '<br><span style="color:#9a98ad;font-size:12px">Meilleure manche : +' + fmt(best) + " par minute" + (S.lastCpm ? " · dernière : +" + fmt(S.lastCpm) : "") + "</span>" : "") +
+    (slow ? '<br><span style="color:#ffd166;font-size:12px">💡 Ta manche ralentit : renaître maintenant rapporte sans doute plus que d\'attendre.</span>' : "") + "</div>";
+}
 function refreshReb() {
   const g = perlesFor(S.maxLevel), next = Math.max(REB_MIN, Math.ceil(S.maxLevel / 10) * 10 + (S.maxLevel % 10 === 0 ? 10 : 0));
   const box = $("rebBox");
@@ -1559,6 +1568,7 @@ function refreshReb() {
     '<div class="statsBox">Niveau max de cette partie : <b>' + S.maxLevel + '</b><br>' +
     (g > 0 ? 'Si tu renais maintenant : <b style="color:#c39bff">+' + fmt(g) + ' ' + PERLE + '</b> <span style="color:#9a98ad;font-size:12px">(bonus de niveau ×' + fmtDec(rebLvlBonus(S.maxLevel)) + ((S.mode || 0) ? " · " + modeName(S.mode) + " ×" + fmtDec(HARD.perles) : "") + ')</span><br>Au niveau ' + next + ' : <b style="color:#c39bff">+' + fmt(perlesFor(next)) + ' ' + PERLE + '</b>'
            : ic("lock") + ' Renaissance possible à partir du niveau <b>' + REB_MIN + '</b> (encore ' + (REB_MIN - S.maxLevel) + ' niveaux)') + '</div>' +
+    cpmLine(g) +
     '<div class="statsBox" style="font-size:12px;line-height:1.6"><b style="color:#ff8fa3">Tu perds :</b> ton or, tes améliorations à l\'or (onglet Chasseur), ton niveau (tu repars du niveau ' + rebStart(S.maxLevel) + ').<br>' +
     '<b style="color:#52d17c">Tu gardes :</b> tes améliorations de Renaissance (ici), ton équipement, ton sac, tes familiers, tes Cristaux et tes Âmes de Brume.<br>' +
     '<b style="color:#ffd166">Ton arbre de compétences</b> repart à zéro, mais ' + (S.treeAuto !== false ? "tes points se replacent tout seuls dès que tu les regagnes." : "tes points reviennent en battant les boss : à toi de tester un autre style !") + '<br>' +
@@ -1567,7 +1577,7 @@ function refreshReb() {
   b.disabled = g <= 0; b.onclick = () => askRebirth();
   box.appendChild(b);
   { // modes : Facile → Moyen → Difficile → Cauchemar 1, 2, 3… (on change sans rien perdre)
-    const m = document.createElement("div"); m.className = "modeBox"; const cur = S.mode || 0, mx = Math.max(3, cur + 1);
+    const m = document.createElement("div"); m.className = "modeBox"; const cur = S.mode || 0, mx = Math.max(3, cur, ...Object.keys(S.modeProg || {}).map(Number).filter(k => modeLegacy(k)));
     let h = '<b class="t">' + modeIcon(cur) + " Mode " + modeName(cur) + "</b><br>Chaque mode garde son propre niveau : change quand tu veux, tu ne perds rien. Termine le niveau 1000 d'un mode pour débloquer le suivant.<div class=\"modeList\">";
     for (let k = 0; k <= mx; k++) { const op = modeOpen(k), mm = modeMul(k), pr = (S.modeProg || {})[k];
       h += '<button class="modeChip' + (k === cur ? " on" : "") + (op ? "" : " lockd") + '" data-mode="' + k + '"' + (op ? "" : " disabled") + "><b>" + modeIcon(k) + " " + modeName(k) + "</b><small>" + (op ? (k === cur ? "en cours · niv. " + S.level : pr ? "niv. " + pr.maxLevel : "niv. 1") + " · ×" + fmt(mm.gold) + " or" : "🔒 termine " + modeName(k - 1)) + "</small></button>"; }
@@ -1589,6 +1599,7 @@ const rebGold = ref => ref > 1 ? Math.round(monGold(ref) * 1000) : 0;
 function doRebirth(g, mode) {
   if (tower) { toast("Quitte d'abord la Tour ou le combat en cours"); return; } // v75 : anti-glitch (renaissance confirmée pendant la Tour)
   S.perles += g; S.totalPerles += g; S.rebirths++;
+  { const rm = (S.runSec || 0) / 60; if (rm >= 2) { S.lastCpm = g / rm; S.bestCpm = Math.max(S.bestCpm || 0, S.lastCpm); } S.runSec = 0; } // v78 : Cristaux par minute
   if (mode !== undefined && mode !== S.diff) { S.diff = mode; modeMsg = true; }
   const st = rebStart(S.maxLevel, modeMsg);
   const ref = modeMsg ? st : Math.max(st, Math.floor(S.maxLevel * 0.6)); treePlanInit();
@@ -2221,10 +2232,10 @@ function rollPetRar(zb) {
 }
 function dropPet(zb) {
   if (!zb && Math.random() > 0.25 + 0.04 * T("p7")) return;
-  const zi = zoneIdx(S.level); let r = rollPetRar(zb), pool = [];
+  const zi = zoneIdx(S.level); let r = rollPetRar(zb), pool = []; if ((S.petPity || 0) >= 40 - 1 && Object.keys(PETS).some(k => PETS[k].zone <= zi && PETS[k].rar >= 3)) r = Math.max(r, 3); // v78 : anti-malchance
   for (; r >= 0; r--) { pool = Object.keys(PETS).filter(id => PETS[id].zone <= zi && PETS[id].rar === r); if (pool.length) break; }
   if (!pool.length) return;
-  const id = pick(pool), p = PETS[id], l = S.pets[id] || 0, rn = '<span class="c' + p.rk + '">' + RARITY[p.rk].name + "</span>";
+  const id = pick(pool), p = PETS[id]; S.petPity = p.rar >= 3 ? 0 : (S.petPity || 0) + 1; const l = S.pets[id] || 0, rn = '<span class="c' + p.rk + '">' + RARITY[p.rk].name + "</span>";
   if (!l) {
     S.pets[id] = 1; const free = activePets().length < petSlots(); if (free) S.petsOn = activePets().concat(id);
     setTimeout(() => modal("Nouveau familier " + rn + " !", '<canvas class="petBig" data-pet="' + id + '"></canvas><br><b class="c' + p.rk + '" style="font-size:18px">' + p.name + "</b><br>" + p.info + "<br><br>" + (free ? "Il t'aide déjà au combat !" : "Tous tes emplacements sont pris : active-le dans Sac → Familiers."), [{ t: p.rar >= 3 ? "Incroyable !" : "Trop mignon !" }]) || drawPetThumbs(), 900);
@@ -2500,7 +2511,7 @@ function refreshLvl() {
 /* ================== FORGE ================== */
 const UPG_MAX = 10;
 const itemName = it => it.name + (it.plus ? " +" + it.plus : "");
-const upCost = it => Math.ceil(sellPrice(it) * 2 * Math.pow(1.6, it.plus || 0));
+const upCost = it => Math.ceil(monGoldB(it.lvl) * (hardOn() ? HARD.gold * modeLvG(it.lvl) : 1) * 2 * RARITY[it.rar].mult * (1 + 0.5 * T("p3")) * 2 * Math.pow(1.6, it.plus || 0)); // v78 : avant, gratuit dès le Moyen
 function upgradeItem(it) {
   if ((it.plus || 0) >= UPG_MAX) return;
   const c = upCost(it); if (S.gold < c) { toast("Pas assez d'or"); return; }
@@ -2542,8 +2553,8 @@ function fuse(rar, forced, silent) {
     modal("", '<span style="font-size:34px">💥</span><br><b class="worse" style="font-size:17px">La fusion a échoué…</b><br><br>Les ' + FUSE_N + ' objets <span class="c' + rar + '">' + RARITY[rar].name + "</span> ont été détruits.<br>Tu récupères leur prix de vente : <b style='color:#ffd166'>+" + fmt(g) + " " + COIN + "</b><br><br><span style='font-size:12px;color:#9a98ad'>Chance de réussite : " + fusePct(rar) + " %</span>", [{ t: "Dommage…" }]);
     refreshForge(); refreshBag(); refreshTop(); save(); return null;
   }
-  const src = pick(list), sl = SLOTS[src.slot], eL = Math.max(...list.map(effL)), h = eL > 1000 ? 1 : 0, lvl = h ? eL - 1000 : eL, nr = rar + 1;
-  const it = { id: S.itemId++, set: src.set, slot: src.slot, stat: sl.stat, rar: nr, val: Math.max(1, Math.round(itemBase(sl.stat, eL) * RARITY[nr].mult * rand(0.95, 1.15))), lvl, h, name: pick(sl.names) + " " + (src.set ? SETS[src.set].suffix : pick(ADJ)) };
+  const src = pick(list), sl = SLOTS[src.slot], top = list.reduce((a, b) => effL(b) > effL(a) ? b : a), eL = effL(top), h = top.h ? 1 : 0, ml = top.ml ?? (h ? 1000 : 0), lvl = eL - ml, nr = rar + 1;
+  const it = { id: S.itemId++, set: src.set, slot: src.slot, stat: sl.stat, rar: nr, val: Math.max(1, Math.round(itemBase(sl.stat, eL) * RARITY[nr].mult * rand(0.95, 1.15))), lvl, h, ml, name: pick(sl.names) + " " + (src.set ? SETS[src.set].suffix : pick(ADJ)) };
   genAff(it); S.inv.push(it); countRar(nr);
   if (silent) return it;
   sfx("rare"); vib(30);
@@ -3083,7 +3094,7 @@ function spawnTowerMonster() {
 }
 function towerClear() {
   const f = tower.floor, first = f > S.tower.best;
-  rollLoot(true);
+  { const lv = S.level; S.level = Math.min(S.level, Math.max(1, S.maxLevel)); try { rollLoot(true); } finally { S.level = lv; } } // v78
   if (first) {
     S.tower.best = f; addAmes(1 + Math.floor(f / 10), "Étage " + f + " de la Tour");
     const p = f % 5 === 0 ? 1 + Math.floor(f / 10) : 0;
@@ -3272,12 +3283,12 @@ let frenzy = 0, frenzyT = 0;
 function addFrenzy() {
   if (frenzyT > 0) return;
   frenzy = Math.min(100, frenzy + 4.5);
-  if (frenzy >= 100) { frenzy = 0; frenzyT = 8; sfx("skill"); vib(40); toast("🔥 FRÉNÉSIE ! Dégâts ×3 et or ×2 pendant 8 s"); $("sceneWrap").classList.add("frenzy"); }
+  if (frenzy >= 100) { frenzy = 0; frenzyT = 10; sfx("skill"); vib(40); toast("🔥 FRÉNÉSIE ! Dégâts ×5 et or ×3 pendant 10 s"); $("sceneWrap").classList.add("frenzy"); }
 }
 function updateFrenzy(dt) {
   if (frenzyT > 0) { frenzyT -= dt; if (frenzyT <= 0) { frenzyT = 0; $("sceneWrap").classList.remove("frenzy"); } }
-  else frenzy = Math.max(0, frenzy - 14 * dt);
-  const w = frenzyT > 0 ? (frenzyT / 6 * 100) : frenzy, el = $("frenzyFill");
+  else frenzy = Math.max(0, frenzy - 3 * dt);
+  const w = frenzyT > 0 ? (frenzyT / 10 * 100) : frenzy, el = $("frenzyFill");
   if (Math.abs((el._w || 0) - w) > 0.8) { el._w = w; el.style.width = w + "%"; }
 }
 
@@ -3341,7 +3352,7 @@ function showLogin() {
 }
 function makeItem(ri, lvl = S.level) {
   const slotKey = pick(Object.keys(SLOTS)), sl = SLOTS[slotKey], h = S.diff ? 1 : 0;
-  return genAff(maybeSet({ id: S.itemId++, slot: slotKey, stat: sl.stat, rar: ri, val: Math.max(1, Math.round(itemBase(sl.stat, lvl + modeItemLv()) * RARITY[ri].mult * rand(0.9, 1.15))), lvl, h, name: pick(sl.names) + " " + pick(ADJ) }));
+  return genAff(maybeSet({ id: S.itemId++, slot: slotKey, stat: sl.stat, rar: ri, val: Math.max(1, Math.round(itemBase(sl.stat, lvl + modeItemLv()) * RARITY[ri].mult * rand(0.9, 1.15))), lvl, h, ml: modeItemLv(), name: pick(sl.names) + " " + pick(ADJ) }));
 }
 
 /* ================== ÉVÉNEMENTS ================== */
@@ -3371,7 +3382,8 @@ function spinWheel() {
   const seg = 360 / WHEEL.length, deg = 360 * 5 + (360 - (i * seg + seg / 2)) + rand(-seg * 0.3, seg * 0.3), wh = $("wheel");
   if (wh) { wh.style.transition = "transform 3.2s cubic-bezier(.15,.8,.2,1)"; wh.style.transform = "rotate(" + deg + "deg)"; }
   document.querySelectorAll("#modal button").forEach(b => b.disabled = true); sfx("buy");
-  setTimeout(() => { const txt = WHEEL[i][3](); sfx("rare"); vib(40); save(); refreshTop(); closeModal(); modal("🎡 " + WHEEL[i][0] + " !", txt, [{ t: "Super !" }]); try { refreshJournal(); } catch (e) {} }, 3400);
+  const txt = WHEEL[i][3](); save(); // v78 : gain donné tout de suite
+  setTimeout(() => { sfx("rare"); vib(40); refreshTop(); closeModal(); modal("🎡 " + WHEEL[i][0] + " !", txt, [{ t: "Super !" }]); try { refreshJournal(); } catch (e) {} }, 3400);
 }
 function eventsHtml() {
   let h = '<div class="evBox"><div class="evTitle">' + ic("star") + " Événements</div>";
@@ -5472,6 +5484,7 @@ function loop(now) {
 function loopBody(now) {
   frameN++; statF++;
   const raw = (now - last) / 1000, dt = Math.min(0.1, raw) * devSpeed * gameSpeed(); last = now;
+  if (!tower && loadedOK) S.runSec = (S.runSec || 0) + Math.min(0.1, raw); // v78 : durée de la manche (Cristaux par minute)
   fpsN++; fpsT += raw; if (fpsT >= 1) { fps = Math.round(fpsN / fpsT); fpsN = 0; fpsT = 0; }
   const t = now / 1000;
   update(dt); S.stats.time = (S.stats.time || 0) + Math.min(raw, 1);
@@ -6133,7 +6146,7 @@ $("vibBtn").onclick = () => { S.vib = !S.vib; $("vibBtn").textContent = S.vib ? 
 $("tipsBtn").onclick = () => { S.tipsOff = !S.tipsOff; $("tipsBtn").textContent = S.tipsOff ? "Coupés" : "Activés"; save(); };
 $("resetBtn").onclick = () => modal("Tout effacer ?", "Ta progression, ton or et ton équipement seront perdus pour de bon.", [
   { t: "Annuler", alt: true },
-  { t: "Effacer", f: () => { S = newState(); save(); hero.hp = P.maxHp(); skill = 0; spawnMonster(); refreshAll(); toast("Nouvelle partie !"); } }
+  { t: "Effacer", f: () => { S = newState(); S.rr39 = S.fz38 = true; S.modeMig73 = S.lockMig = 1; save(); hero.hp = P.maxHp(); skill = 0; spawnMonster(); refreshAll(); toast("Nouvelle partie !"); } }
 ]);
 document.addEventListener("visibilitychange", () => { if (document.hidden) { save(); stopMusic(); } else { afkAddOffline(); refreshAll(); } });
 window.addEventListener("pagehide", save);
@@ -7113,6 +7126,21 @@ $("custPanel").onclick = e => { if (e.target.id === "custPanel") closeCust(); };
 
 /* ================== NOUVEAUTÉS (journal des mises à jour) ================== */
 const NEWS = [
+  { v: 78, d: "Grand rééquilibrage", l: [
+    "⚖️ <b>Tout le jeu a été rééquilibré</b> après des centaines d'heures de parties simulées : chaque difficulté a maintenant son rythme.",
+    "🌱 <b>Début plus intéressant</b> : les premiers niveaux résistent un peu plus. Le premier vrai mur arrive vers le niveau 200-250, et ta première Renaissance te fait vraiment repartir plus fort.",
+    "🧱 <b>Mur du niveau 800 adouci</b> : les monstres se renforcent un peu moins vite après le niveau 600, les améliorations « Âme guerrière » et « Cœur ancien » coûtent moins cher, et la <b>Renaissance avancée</b> se débloque dès 5 Renaissances (au lieu de 10).",
+    "🔥 <b>Taper compte vraiment</b> : la Frénésie se remplit bien plus facilement (elle se vide beaucoup moins vite), dure 10 s et donne <b>dégâts ×5 et or ×3</b>. Laisser tourner le jeu marche toujours aussi bien.",
+    "💎 <b>Butin</b> : chaque difficulté a enfin ses propres chances. Les boss ne lâchent plus de Communs, les boss de zone donnent au moins un Épique, et un familier finit toujours par tomber si tu n'as pas de chance.",
+    "🔁 <b>Renaissance</b> : le bonus de Cristaux des débuts dépend maintenant de ton record, pour aider les premières Renaissances.",
+    "⏱️ <b>Nouveau : Cristaux par minute</b> (onglet Renaissance). Le jeu affiche combien ta manche rapporte par minute, et ta meilleure manche. Quand ça ralentit, c'est le bon moment pour renaître : à haut niveau, plusieurs manches courtes rapportent souvent plus qu'attendre devant un mur.",
+    "🔒 La Renaissance s'ouvre maintenant au <b>niveau 150</b> (au lieu de 60) : avant, renaître si tôt ne rapportait presque rien et faisait repartir de zéro.",
+    "ℹ️ <b>Tu joues sous le niveau 600 ?</b> Les monstres y sont maintenant un peu plus coriaces : c'est voulu, pour que le début du jeu se savoure. Si ton record est sous le niveau 400, tes Renaissances rapportent aussi bien plus de Cristaux. Tu ne perds rien de ce que tu avais.",
+    "🌑 <b>Le Cauchemar est la dernière difficulté</b> : terminer le Cauchemar, c'est terminer Brumeria. Si tu jouais déjà en Cauchemar 2 ou plus, tu gardes tout.",
+    "🐛 Corrigé : en Moyen et plus, les objets lâchés étaient moins puissants que prévu (c'était la vraie cause du « mur » du Moyen).",
+    "🐛 Corrigé : la Forge coûtait presque rien dès le Moyen, et les objets de la Tour sortaient au niveau 1000 du mode.",
+    "🐛 Corrigé : le gain de la Roue de la fortune était perdu si le jeu se fermait pendant qu'elle tournait, et les objets de Moyen et plus se revendaient au prix du Facile.",
+    "🐛 Corrigé : après « Tout effacer », la nouvelle partie pouvait perdre ses Diamants (et mieux) et voir son record baisser au lancement suivant."] },
   { v: 77, d: "Sauvegarde en ligne", l: ["☁️ Ta partie est maintenant aussi copiée en ligne toutes les 5 minutes et quand tu quittes le jeu. Si tu perds ton téléphone ou si ton navigateur est vidé, tu ne perds plus rien.", "🔑 Ta clé secrète est dans ⚙️ Options → Sauvegarde en ligne → Ma clé. Note-la : sur un autre téléphone, « Récupérer » + ta clé te rend ta partie. Ne la donne à personne.", "🛡️ Une partie plus ancienne ne peut jamais écraser une partie plus avancée : le jeu te demande laquelle garder."] },
   { v: 76, d: "Correctif", l: ["🐛 Corrigé pour de bon : rester dans la Tour (ou un combat spécial) ne fait plus monter ton niveau atteint. Le jeu vérifiait la sauvegarde toutes les 10 s et prenait l'étage de la Tour pour ton niveau.", "🛟 Ta partie est maintenant aussi sauvegardée toutes les 15 minutes (historique de 24 h sur ton téléphone), pour pouvoir revenir en arrière si un bug survient."] },
   { v: 75, d: "Correctifs", l: ["🐛 Corrigé : en confirmant une Renaissance pendant la Tour, on récupérait son ancien niveau en sortant (on gardait les Cristaux ET le niveau).", "🎨 Affichage : l'aperçu du chasseur dans Héros n'est plus géant, et les boutons de compétences tiennent sur une seule ligne pour ne plus cacher le combat."] },
@@ -7348,7 +7376,7 @@ $("newsPanel").onclick = e => { if (e.target.id === "newsPanel") $("newsPanel").
 if ((S.seenVer || 0) >= NEWS[0].v) $("newsDot").style.display = "none";
 
 /* ================== MISES À JOUR ================== */
-const GAME_VER = 77, ONLINE = location.protocol.startsWith("http");
+const GAME_VER = 78, ONLINE = location.protocol.startsWith("http");
 let swReg = null, updAsked = false, lastUpdCheck = 0;
 if ("serviceWorker" in navigator && ONLINE) navigator.serviceWorker.register("sw.js").then(r => { swReg = r; r.update().catch(() => {}); }).catch(() => {});
 function applyUpdate() {

@@ -19,18 +19,19 @@ Brumeria est un jeu **idle / farming** : ton chasseur combat tout seul, toi tu f
 Pas de prise de tête : tu peux jouer 2 minutes ou 2 heures, ta progression est sauvegardée automatiquement.
 
 - **1 000 niveaux** répartis dans **10 zones**, chacune avec ses décors, sa météo, sa musique et ses monstres.
-- **💀 Mode Difficile** : une fois le niveau 1000 atteint, recommence les 1000 niveaux face à des monstres bien plus redoutables.
+- **4 difficultés** : 🌿 Facile, ⚔️ Moyen, 💀 Difficile et 🌑 Cauchemar. Termine le niveau 1000 d'un mode pour débloquer le suivant :
+  les monstres sont plus redoutables, mais les récompenses bien meilleures. Chaque mode garde son propre niveau.
 - **⚔️ Arène de Brume** : un mini-jeu où tu déplaces ton chasseur pour survivre aux vagues, seul ou jusqu'à 4 avec un code d'invitation.
 - **🌑 Le Seigneur du Néant** : un boss géant dès le niveau 500, avec une arène à lui, qui revient 3 heures après chaque défaite.
 - **Des vagues de monstres** (jusqu'à 6 à la fois) et des **boss** tous les 10 niveaux.
 - **Équipement complet** : arme, casque, armure, gants, ceinture, bottes, amulette.
 - **9 raretés** : Commun, Rare, Épique, Légendaire, **Diamant**, **Émeraude**, **Saphir**, **Mythique**… et **Divin**, réservé aux événements.
-- **Panoplies de classe** (Épéiste, Mage, Archer) avec bonus de set.
+- **3 classes** (Spectre, Rôdeur, Arcaniste) et leurs **panoplies** avec bonus de set.
 - **Gemmes** à sertir, **forge** et **inventaire** avec vente automatique.
 - **Renaissance** : recommence plus fort et gagne des **Cristaux**, puis débloque la **Renaissance avancée**.
 - **Arbre de compétences**, **niveau du chasseur** (1 → 200), **accessoires** et **33 familiers**.
 - **La Tour de Brume** : des étages de défis de plus en plus durs.
-- **Événements**, **succès**, **titres**, **apparences**, **clans** et **classement**.
+- **Événements**, **succès**, **titres**, **apparences** et **clans**.
 - **Vitesse ×1 / ×2 / ×3** et 3 niveaux de qualité graphique.
 
 > Le jeu n'a pas de fin : de nouvelles zones et de nouveaux monstres arrivent avec les mises à jour.
@@ -41,16 +42,17 @@ Pas de prise de tête : tu peux jouer 2 minutes ou 2 heures, ta progression est 
 2. Dans le menu du navigateur, choisis **« Ajouter à l'écran d'accueil »**.
 3. Brumeria s'ouvre ensuite comme une vraie application, même sans connexion.
 
-Ta sauvegarde est enregistrée **sur ton appareil** : chaque joueur a sa propre partie.
+Ta sauvegarde est enregistrée **sur ton appareil** et **copiée en ligne** : avec ta clé secrète (⚙️ Options → Sauvegarde en ligne),
+tu peux récupérer ta partie sur un autre téléphone. Chaque joueur a sa propre partie.
 
 ## 🎨 Création originale
 
-Tout dans Brumeria est original : les personnages, les monstres, les décors, les icônes,
+Tout dans Brumeria est original : les monstres, les familiers, les décors, les icônes,
 les sons et la musique sont dessinés et générés directement par le code du jeu.
 
-Seule exception : l'apparence du **Seigneur du Néant** et son arène ont été créées
-pour le projet avec un générateur d'images (ChatGPT).
+Deux exceptions : l'apparence du **chasseur** vient d'images fournies par l'auteur,
+et celle du **Seigneur du Néant** et de son arène a été créée pour le projet avec un générateur d'images (ChatGPT).
 
 ---
 
-<p align="center">© 2026 FrenchGuyy &amp; Ryutsukii — Tous droits réservés.</p>
+<p align="center">© 2026 FrenchGuyy &amp; Ryutsukii — Tous droits réservés. Aucune réutilisation sans autorisation (voir <a href="LICENSE">LICENSE</a>).</p>
