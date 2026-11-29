@@ -473,6 +473,7 @@
   #top { border-bottom: 1px solid #262a44; }
 
   /* --- v25 --- */
+  .modeChip .mt { display: block; font-style: normal; font-size: 11px; font-weight: 700; color: #ffd166; margin-top: 2px; } .modeChip .mt.now { color: #b8b0d8; font-weight: 600; }
   #frenzyBar { position: absolute; left: 70px; right: 90px; bottom: 6px; height: 5px; border-radius: 3px; background: rgba(0,0,0,.45); overflow: hidden; pointer-events: none; }
   #frenzyFill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ff7ad8, #ffd166); border-radius: 3px; }
   #sceneWrap.frenzy { box-shadow: inset 0 0 40px rgba(255,80,200,.55); }
@@ -544,7 +545,13 @@
   #tsMenu #playBtn span { position: relative; z-index: 1; }
   #tsMenu #playBtn::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: shine 3.2s ease-in-out infinite; }
   @keyframes shine { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
-  .tsTiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .tsTiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; } /* v78.2 : 4 tuiles en 2 × 2 (Classement ajouté) */
+  #rankPanel { position: fixed; inset: 0; z-index: 45; display: none; align-items: center; justify-content: center; background: rgba(8,8,20,.78); padding: 12px; } #rankPanel.show { display: flex; }
+  #rankClose { position: absolute; top: 8px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: none; background: #343a5c; color: #fff; font-size: 18px; font-weight: 900; }
+  .rkRow { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 10px; font-size: 13px; } .rkRow:nth-child(odd) { background: rgba(255,255,255,.04); }
+  .rkRow.me { background: rgba(255,209,102,.16); outline: 1px solid rgba(255,209,102,.5); } .rkRow b.n { width: 30px; text-align: right; color: #9a98ad; } .rkRow .p { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+  .rkRow .m { color: #c9b8ff; font-weight: 700; white-space: nowrap; } .rkRow .c { font-size: 11px; color: #9a98ad; }
+  .rkIn { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #3a4070; background: #12162a; color: #fff; font-size: 16px; margin: 6px 0; }
   .tsTile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 11px 4px 9px; border-radius: 16px; border: 1px solid rgba(200,180,255,.28);
     background: linear-gradient(180deg, rgba(74,54,130,.62), rgba(24,18,48,.82)); color: #f0eaff; font-weight: 800; font-size: 13px; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 6px 16px rgba(0,0,0,.4); transition: transform .09s, filter .09s; -webkit-tap-highlight-color: transparent; }
   .tsTile i { font-style: normal; font-size: 24px; line-height: 1.1; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
@@ -652,8 +659,8 @@
       <div class="opt"><span>Graphismes</span><span class="qualChips"><button class="smallBtn" data-q2="haute">Max</button> <button class="smallBtn" data-q2="normale">Haute</button> <button class="smallBtn" data-q2="eco">Économie</button></span></div>
       <div class="optSec">📦 Jeu et compte</div>
       <div class="opt"><span>📜 Nouveautés</span><button class="smallBtn" id="newsOpt">Voir</button></div>
-      <div class="opt"><span>🔄 Version <b>v78.1</b></span><button class="smallBtn" id="updBtn">Mettre à jour</button></div>
-      <div class="opt"><span>🔑 Code de compte <b id="acctCode" class="acctCode"></b></span><span><button class="smallBtn" id="sendBtn">Envoyer</button> <button class="smallBtn" id="recvBtn">Récupérer</button></span></div>
+      <div class="opt"><span>🔄 Version <b>v78.2</b></span><button class="smallBtn" id="updBtn">Mettre à jour</button></div>
+      <div class="opt"><span>🔑 Transférer ma partie</span><span><button class="smallBtn" id="sendBtn">Envoyer</button> <button class="smallBtn" id="recvBtn">Récupérer</button></span></div>
       <div class="opt"><span>☁️ Sauvegarde en ligne <small id="cloudInfo" style="color:#9a98ad"></small></span><span><button class="smallBtn" id="cloudBtn">Ma clé</button> <button class="smallBtn" id="cloudGet">Récupérer</button></span></div>
       <div class="opt"><span>🛟 Sauvegardes de secours</span><button class="smallBtn" id="bakBtn">Voir</button></div>
       <div class="optSec">📊 Statistiques</div>
@@ -662,7 +669,7 @@
       <div class="optSec">⚙️ Autre</div>
       <div class="opt"><span>📘 Tutoriel</span><button class="smallBtn" id="tutoAgain">Revoir</button></div>
       <div class="opt"><span>Recommencer à zéro</span><button class="smallBtn danger" id="resetBtn">Effacer</button></div>
-      <p style="font-size:12px;color:#777;text-align:center;margin-top:14px">Brumeria v78.1 — sauvegarde automatique</p>
+      <p style="font-size:12px;color:#777;text-align:center;margin-top:14px">Brumeria v78.2 — sauvegarde automatique</p>
     </div>
   </div>
   </div>
@@ -682,11 +689,13 @@
       <button id="custBtn" class="tsTile"><i>👤</i><span>Personnaliser</span><small>Race · look</small></button>
       <button id="clanBtn" class="tsTile"><i>🛡️</i><span>Clan</span><small id="clanTitleTag">Rejoindre</small></button>
       <button id="arenaBtn" class="tsTile arena"><i>⚔️</i><span>Arène</span><small>Co-op</small></button>
+      <button id="rankBtn" class="tsTile"><i>🏆</i><span>Classement</span><small>Mondial</small></button>
     </div>
   </div>
   <div id="tsLore"><b id="tsLoreTitle"></b><span id="tsLoreTxt"></span></div>
-  <div class="tsVer">v78.1</div></div>
+  <div class="tsVer">v78.2</div></div>
 <div id="clanPanel"><div id="custBox"><div id="custHead">🛡️ Clan</div><button id="clanClose" aria-label="Fermer">✕</button><div id="clanBody" style="overflow-y:auto;padding:6px 14px 10px"></div></div></div>
+<div id="rankPanel"><div id="custBox"><div id="custHead">🏆 Classement mondial</div><button id="rankClose" aria-label="Fermer">✕</button><div id="rankBody" style="overflow-y:auto;padding:6px 14px 12px"></div></div></div>
 <div id="custPanel"><div id="custBox"><div id="custHead">👤 Ton chasseur</div><button id="custClose" aria-label="Fermer">✕</button><div id="custPrevWrap"><canvas id="custPrev"></canvas></div><div id="custBody"></div><button id="custDone">Terminé</button></div></div>
 <div id="arMenu"><div id="arMenuBox"><div class="arHead">⚔️ Arène de Brume</div><button id="arMenuClose" aria-label="Fermer">✕</button><div id="arMenuBody"></div></div></div>
 <div id="arField"><canvas id="arCv"></canvas><div id="arTop"></div><button id="arQuit" aria-label="Quitter">✕</button><button id="arSk"><span>FRAPPE<br>BRUME</span></button><div id="arPick"></div><div id="arEnd"></div></div>
@@ -904,14 +913,16 @@ function newState() {
 let S = newState();
 let loadedOK = false; // tant que la sauvegarde n'est pas chargée, on n'écrit JAMAIS dessus
 const BAK = () => SAVE_KEY + "_secours";
-function backupRaw(raw) { // garde des copies de secours : au lancement, et une plus ancienne par jour
+function backupRaw(raw, pin) { // garde des copies de secours : au lancement, et une plus ancienne par jour
+  // v78.3 : pin = copie d'une partie qu'on va REMPLACER (transfert, en ligne, secours, effacer) : gardée même après relancement (2 au plus)
   try {
     const d = JSON.parse(raw); if (!d || typeof d.level !== "number" || ((d.maxLevel || 1) <= 1 && !(d.rebirths > 0))) return;
-    const list = JSON.parse(localStorage.getItem(BAK()) || "[]"), day = new Date().toDateString();
-    const entry = { t: Date.now(), day, lvl: d.maxLevel || d.level, best: d.best || 1, reb: d.rebirths || 0, raw };
+    let list = []; try { list = JSON.parse(localStorage.getItem(BAK()) || "[]"); if (!Array.isArray(list)) list = []; } catch (e) {}
+    const day = new Date().toDateString();
+    const entry = { t: Date.now(), day, lvl: d.maxLevel || d.level, best: d.best || 1, reb: d.rebirths || 0, raw }; if (pin) entry.pin = 1;
     list.unshift(entry);
-    const keep = [list[0]], days = {}; days[day] = 1;
-    for (const e of list.slice(1)) if (!days[e.day] && keep.length < 4) { days[e.day] = 1; keep.push(e); }
+    const keep = [list[0]], days = {}; days[day] = 1; let pins = pin ? 1 : 0;
+    for (const e of list.slice(1)) if (e && e.pin && pins < 2) { pins++; keep.push(e); } else if (e && !e.pin && !days[e.day] && keep.length - pins < 4) { days[e.day] = 1; keep.push(e); }
     localStorage.setItem(BAK(), JSON.stringify(keep));
   } catch (e) {}
 }
@@ -939,28 +950,79 @@ function tryRollback(raw) {
     const old = JSON.parse(e.raw); old[key] = 1; setTimeout(() => toast("⏪ Ta partie a été remise à " + new Date(e.t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + " suite à un bug corrigé."), 3000); return JSON.stringify(old);
   } catch (e) { return raw; }
 }
+// v78.3 : une sauvegarde illisible n'est JAMAIS écrasée par une partie neuve : elle est mise de côté (clé « _illisible »)
+// et le jeu reprend la copie de secours lisible la plus récente (secours au lancement ou historique des 15 min).
+function readable(raw) { try { const d = JSON.parse(raw); return !!d && typeof d === "object" && !Array.isArray(d); } catch (e) { return false; } } // un niveau abîmé (null) est réparé plus loin : pas une raison de jeter la partie
+function recoverRaw(raw) {
+  try { if (!localStorage.getItem(SAVE_KEY + "_illisible")) localStorage.setItem(SAVE_KEY + "_illisible", raw); } catch (e) {}
+  let best = null;
+  for (const k of [BAK(), HISTO()]) { try { for (const e of JSON.parse(localStorage.getItem(k) || "[]")) if (e && e.raw && readable(e.raw) && (!best || e.t > best.t)) best = e; } catch (e) {} }
+  if (best) { try { localStorage.setItem(SAVE_KEY, best.raw); } catch (e) {}
+    setTimeout(() => modal("🛟 Sauvegarde réparée", "Ta sauvegarde était abîmée : le jeu a remis la copie de secours du " + new Date(best.t).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + ".", [{ t: "OK" }]), 1500);
+    return best.raw; }
+  setTimeout(() => modal("🛟 Sauvegarde abîmée", "Ta sauvegarde était abîmée et aucune copie de secours n'est lisible. Elle est gardée de côté (rien n'est effacé) : si tu as une sauvegarde en ligne, ⚙️ Options → Récupérer une partie en ligne.", [{ t: "OK" }]), 1500);
+  return null;
+}
 function load() {
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
+    let raw = null; try { raw = localStorage.getItem(SAVE_KEY); } catch (e) {}
+    if (raw && !readable(raw)) raw = recoverRaw(raw);
     if (raw) backupRaw(raw);
     if (raw && ROLLBACK_TO) { const r2 = tryRollback(raw); if (r2 !== raw) localStorage.setItem(SAVE_KEY, r2); }
     if (raw) { const d = JSON.parse(raw); S = Object.assign(newState(), d); S.upg = Object.assign(newState().upg, d.upg || {}); S.equip = Object.assign(newState().equip, d.equip || {}); S.pupg = Object.assign(newState().pupg, d.pupg || {}); S.tree = d.tree || {}; S.stats = Object.assign(newState().stats, d.stats || {}); S.ach = d.ach || {}; S.bestiary = d.bestiary || {}; S.pets = d.pets || {}; S.look = Object.assign(newState().look, d.look || {}); S.autoSell = Object.assign(newState().autoSell, d.autoSell || {}); S.autoFuse = Object.assign(newState().autoFuse, d.autoFuse || {}); if (!d.q26) { S.quality = "normale"; S.q26 = true; } S.gems = d.gems || {}; S.login = Object.assign(newState().login, d.login || {}); S.exp = d.exp || {}; S.owned = d.owned || {}; S.tower = Object.assign({ best: 0 }, d.tower || {}); S.best = Math.max(S.best || 1, S.maxLevel); if (!Array.isArray(d.petsOn)) S.petsOn = d.pet ? [d.pet] : []; if (!Array.isArray(d.accOn)) S.accOn = []; migrate(d.ver || 0); }
   } catch (e) {}
   sanitize();
-  loadedOK = true;
+  loadedOK = true; claimTab();
 }
+// v78.3 : un seul onglet écrit la sauvegarde. Si le jeu est ouvert dans un autre onglet (ou l'appli + le navigateur),
+// l'ancien se met en pause au lieu d'écraser la progression du nouveau à chaque sauvegarde.
+const TAB_ID = Math.random().toString(36).slice(2);
+function claimTab() { try { localStorage.setItem(SAVE_KEY + "_onglet", TAB_ID); } catch (e) {} }
+window.addEventListener("storage", e => {
+  if (e.key !== SAVE_KEY + "_onglet" || !e.newValue || e.newValue === TAB_ID || saveLock) return;
+  saveLock = true;
+  try { modal("📱 Jeu ouvert ailleurs", "Brumeria vient d'être ouvert dans un autre onglet. Celui-ci est mis en pause pour ne pas abîmer ta sauvegarde.", [{ t: "Jouer ici", f: () => location.reload() }]); } catch (x) {}
+});
 // ---- solidité : répare les valeurs abîmées (NaN, négatifs, objets cassés) sans rien effacer ----
 let sanT = 0;
 const okNum = v => typeof v === "number" && isFinite(v);
 function sanitize() {
+  if (!S.modeStart || typeof S.modeStart !== "object") S.modeStart = !(S.totalKills > 0) && !S.rebirths ? { 0: 0 } : {}; // v78.2 : temps par mode (connu seulement pour les modes commencés depuis la v78.2)
+  if (!okNum(S.tMax) || S.tMax < 0) S.tMax = 0;
   try {
     const N = newState();
     for (const k of ["gold", "perles", "totalPerles", "kills", "totalKills", "rebirths", "hxp", "rerolls", "ecus", "clanC", "bagBuy", "rrPity"]) if (!okNum(S[k]) || S[k] < 0) S[k] = okNum(N[k]) ? N[k] : 0;
     for (const k of ["level", "maxLevel", "best", "hlv"]) if (!okNum(S[k]) || S[k] < 1) S[k] = 1;
-    S.level = Math.min(Math.floor(S.level), MAX_LEVEL); S.maxLevel = Math.min(Math.max(Math.floor(S.maxLevel), tower ? 1 : S.level), MAX_LEVEL); // v76 : pendant la Tour, le niveau affiché est celui de l'étage, il ne doit JAMAIS faire monter le niveau atteint (glitch) S.best = Math.max(S.best, S.maxLevel); S.hlv = Math.min(Math.floor(S.hlv), HLV_MAX);
+    S.level = Math.min(Math.floor(S.level), MAX_LEVEL); S.maxLevel = Math.min(Math.max(Math.floor(S.maxLevel), tower ? 1 : S.level), MAX_LEVEL); // v76 : pendant la Tour, le niveau affiché est celui de l'étage, il ne doit JAMAIS faire monter le niveau atteint (glitch)
+    S.best = Math.max(S.best, S.maxLevel); S.hlv = Math.min(Math.floor(S.hlv), HLV_MAX); // v78.3 : ces 2 réparations étaient avalées par le commentaire ci-dessus
     for (const o of ["upg", "pupg"]) { if (!S[o] || typeof S[o] !== "object") S[o] = N[o]; for (const k in S[o]) if (!okNum(S[o][k]) || S[o][k] < 0) S[o][k] = 0; }
+    // v78.3 : un nombre abîmé (vide, objet, infini) reprend sa valeur de départ ; les tableaux de niveaux/compteurs sont réparés un par un
+    for (const k in N) if (typeof N[k] === "number" && (S[k] === null || (typeof S[k] === "number" && !isFinite(S[k])) || (S[k] && typeof S[k] === "object"))) S[k] = N[k];
+    for (const o of ["pupg2", "petUp", "tree", "pets", "gems", "bestiary", "raceSeen", "stats", "tower"]) { if (!S[o] || typeof S[o] !== "object" || Array.isArray(S[o])) S[o] = N[o] && typeof N[o] === "object" ? N[o] : {}; for (const k in S[o]) if (!okNum(S[o][k]) || S[o][k] < 0) S[o][k] = 0; }
+    for (const k in S.tree) S.tree[k] = NODE[k] ? Math.min(Math.floor(S.tree[k]), NODE[k].max) : 0; // talents jamais au-delà de leur maximum
+    for (const u of PUPG2) if (u.max && S.pupg2[u.id] > u.max) S.pupg2[u.id] = u.max;
+    if (S.modeProg && typeof S.modeProg === "object") { for (const k in S.modeProg) { const pr = S.modeProg[k]; if (!pr || typeof pr !== "object" || !okNum(pr.maxLevel) || pr.maxLevel < 1) delete S.modeProg[k]; else { pr.maxLevel = Math.min(Math.floor(pr.maxLevel), MAX_LEVEL); pr.level = okNum(pr.level) ? Math.max(1, Math.min(Math.floor(pr.level), pr.maxLevel)) : 1; } } } else S.modeProg = N.modeProg || {};
     const okIt = it => it && typeof it === "object" && SLOTS[it.slot] && okNum(it.val) && RARITY[it.rar];
-    if (!Array.isArray(S.inv)) S.inv = []; S.inv = S.inv.filter(okIt);
+    if (!Array.isArray(S.inv)) S.inv = [];
+    const preFix = it => { // v78.3 : rareté écrite en texte ou valeur abîmée → réparée (avant, l'objet était supprimé)
+      if (!it || typeof it !== "object" || !SLOTS[it.slot]) return;
+      if (typeof it.rar !== "number" && Number.isInteger(+it.rar) && RARITY[+it.rar]) it.rar = +it.rar;
+      if (RARITY[it.rar] && !okNum(it.val)) it.val = Math.max(1, Math.round(itemBase(SLOTS[it.slot].stat, okNum(it.lvl) && it.lvl >= 1 ? it.lvl : 1) * RARITY[it.rar].mult));
+    };
+    S.inv.forEach(preFix); for (const k in S.equip || {}) preFix(S.equip[k]);
+    S.inv = S.inv.filter(okIt);
+    const fixIt = it => { // v78.3 : un objet abîmé (gemme, bonus, niveau…) est réparé au lieu de bloquer le jeu
+      const sl = SLOTS[it.slot]; if (typeof it.stat !== "string" || !sl) it.stat = sl.stat; if (it.val <= 0) it.val = 1;
+      if (!okNum(it.lvl) || it.lvl < 1) it.lvl = 1; if (!okNum(it.ml) || it.ml < 0) it.ml = 0; if (!okNum(it.plus) || it.plus < 0) delete it.plus; else it.plus = Math.floor(it.plus);
+      if (!okNum(it.id)) it.id = S.itemId++; if (typeof it.name !== "string") it.name = sl.names[0];
+      it.aff = Array.isArray(it.aff) ? it.aff.filter(a => a && typeof a === "object" && Object.prototype.hasOwnProperty.call(AFF, a.k) && okNum(a.v)) : [];
+      if (!okNum(it.sock) || it.sock < 0) it.sock = Array.isArray(it.gems) ? it.gems.length : 0; it.sock = Math.min(6, Math.floor(it.sock));
+      const gOk = g => typeof g === "string" && Object.prototype.hasOwnProperty.call(GEMS, g.slice(0, -1)) && +g.slice(-1) >= 1 && +g.slice(-1) <= GEM_MAX;
+      if (!Array.isArray(it.gems) || it.gems.length !== it.sock || it.gems.some(g => g !== null && !gOk(g))) it.gems = Array.from({ length: it.sock }, (_, i) => Array.isArray(it.gems) && gOk(it.gems[i]) ? it.gems[i] : null);
+    };
+    if (!okNum(S.itemId) || S.itemId < 1) S.itemId = 1;
+    for (const it of S.inv) fixIt(it);
+    for (const it of S.inv) if (it.id >= S.itemId) S.itemId = Math.floor(it.id) + 1; // jamais deux objets avec le même numéro
     if (!tower && S.level > S.maxLevel) S.level = S.maxLevel;
     if (S.mode == null) { S.mode = S.diff ? 2 : 0; S.modeDone = {}; if (S.won) S.modeDone[0] = true; if (S.wonH) S.modeDone[2] = true; } S.diff = S.mode >= 2 ? 1 : 0; // v72 : modes
     if (!S.modeMig73) { S.modeMig73 = 1; const eq = (m, L) => { const g = modeGrow(m); return g ? Math.max(1, 1 + Math.floor((L - 1) * Math.log(1.2) / Math.log(1.2 * (1 + g)))) : L; };
@@ -968,12 +1030,14 @@ function sanitize() {
       for (const k in (S.modeProg || {})) if (+k) { const pr = S.modeProg[k]; pr.maxLevel = eq(+k, pr.maxLevel); pr.level = Math.min(pr.level, pr.maxLevel); } }
     if (!S.tips) { S.tips = {}; if ((S.totalKills || 0) > 3000) for (const k of ["upg", "bag", "tree", "pet", "reb", "afk", "death", "boss"]) S.tips[k] = 1; }
     if (!S.lockMig) { const best = {}; for (const it of S.inv) if (it.set) { const k = it.set + "|" + it.slot; if (!best[k] || it.val > best[k].val) best[k] = it; } for (const k in best) best[k].lock = true; S.lockMig = 1; } // v64 : cadenas
-    if (!S.equip || typeof S.equip !== "object") S.equip = N.equip; for (const k in N.equip) if (S.equip[k] && !okIt(S.equip[k])) S.equip[k] = null;
+    if (!S.equip || typeof S.equip !== "object") S.equip = N.equip; for (const k in N.equip) if (S.equip[k] && !okIt(S.equip[k])) S.equip[k] = null; else if (S.equip[k]) fixIt(S.equip[k]);
     if (!S.pets || typeof S.pets !== "object") S.pets = {}; if (!Array.isArray(S.petsOn)) S.petsOn = []; S.petsOn = S.petsOn.filter(id => PETS[id]);
     if (!S.exp || typeof S.exp !== "object") S.exp = {}; if (!S.gems || typeof S.gems !== "object") S.gems = {}; if (!S.owned || typeof S.owned !== "object") S.owned = {};
     if (!S.look || typeof S.look !== "object") S.look = N.look; if (!RACES[S.race]) S.race = "humain";
     if (S.clan && (!S.clan.info || !S.clan.roster || !/^[A-Z2-9]{6}$/.test(S.clan.code || ""))) S.clan = null;
+    if (S.clan) try { const cs = clanCleanState(S.clan); if (cs && cs.info) S.clan = { code: cs.code, info: cs.info, roster: cs.roster, chat: cs.chat.slice(-40) }; } catch (e) {} // v78.3 : nettoie un clan reçu d'un autre joueur
     if (typeof hero !== "undefined" && !okNum(hero.hp)) hero.hp = P.maxHp();
+    if (typeof mon !== "undefined" && mon && (!okNum(mon.hp) || !okNum(mon.max))) spawnMonster(); // v78.3 : monstre aux PV abîmés = combat figé
   } catch (e) {}
 }
 function recoverState() { // appelé si le jeu enchaîne les erreurs : on répare et on relance le combat
@@ -992,12 +1056,13 @@ function migrate(v) {
 let saveLock = false; // bloque toute sauvegarde pendant un import (sinon la partie actuelle écrase celle importée)
 function save() {
   if (saveLock || !loadedOK) return;
-  S.lastSeen = Date.now();
+  S.lastSeen = gNow(); // v78.3 : horloge du jeu (ne recule jamais) : avancer/reculer la date ne remplit plus le coffre AFK en boucle
   const snap = tower ? Object.assign({}, S, { level: tower.saved.level, kills: tower.saved.kills, auto: tower.saved.auto }) : S;
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(snap)); }
   catch (e) { // stockage plein : on libère les copies de secours les plus anciennes puis on réessaie
-    try { const l = JSON.parse(localStorage.getItem(BAK()) || "[]"); localStorage.setItem(BAK(), JSON.stringify(l.slice(0, 1))); localStorage.setItem(SAVE_KEY, JSON.stringify(snap)); }
-    catch (x) { if (!saveWarned) { saveWarned = true; toast("⚠️ Le stockage du téléphone est plein : la partie ne peut pas être sauvegardée"); } }
+    try { localStorage.removeItem(HISTO()); localStorage.setItem(SAVE_KEY, JSON.stringify(snap)); } // v78.3 : d'abord l'historique des 15 min (le plus gros)
+    catch (x0) { try { const l = JSON.parse(localStorage.getItem(BAK()) || "[]"); localStorage.setItem(BAK(), JSON.stringify(l.filter((e, i) => i === 0 || (e && e.pin)).slice(0, 2))); localStorage.setItem(SAVE_KEY, JSON.stringify(snap)); }
+    catch (x) { if (!saveWarned) { saveWarned = true; toast("⚠️ Le stockage du téléphone est plein : la partie ne peut pas être sauvegardée"); } } }
   }
 }
 let saveWarned = false;
@@ -1014,7 +1079,7 @@ const P = {
   spd:  () => spdFrom(S.upg.spd) * (1 + eqBonus("spd") / 100) * (1 + petPv("spd") / 100) * CL().spd * (setOn("rodeur", 2) ? 1.2 : 1) * (setOn("spectre", 6) ? 1.25 : 1) * (1 + affSum("spd") / 100) * (1 + gemSum("spd") / 100) * (buffOn("eclair") ? 2 : 1) * (1 + accSum("spd") / 100) * rPow("spd"),
   crit: () => { if (rCrit()) return 100; const sc = (setOn("spectre", 4) ? 10 : 0) + affSum("crit") + accSum("crit") + petPv("crit"); return Math.min(70 + 3 * T("g2") + CL().crit + sc, critFrom(S.upg.crit) + eqBonus("crit") + 3 * T("g2") + CL().crit + sc); },
   tap:  () => P.atk() * tapFrom(S.upg.tap) * (1 + (accSum("tap") + petPv("tap")) / 100) * (1 + 0.05 * A2("a6")) * rPow("tap"),
-  goldMult: () => (1 + S.upg.gold * 0.1) * (1 + 0.05 * A2("a3")) * (1 + 0.1 * A2("a15")) * (1 + eqBonus("gold") / 100) * (1 + 0.25 * S.pupg.pgold) * (1 + 0.15 * T("p1")) * (1 + 0.2 * T("p6")) * (1 + petPv("gold") / 100) * (1 + affSum("orA") / 100) * (1 + gemSum("gold") / 100) * (evWeekend() ? 2 : 1) * (frenzyT > 0 ? 3 : 1) * (Date.now() < (S.goldBoost || 0) ? 2 : 1) * (buffOn("pluie") ? SKILLS.pluie.power(T("pluie")) : 1) * (1 + accSum("gold") / 100) * rPow("gold") * 1.1 /* v62 : +10 % d'or pour tout le monde */
+  goldMult: () => (1 + S.upg.gold * 0.1) * (1 + 0.05 * A2("a3")) * (1 + 0.1 * A2("a15")) * (1 + eqBonus("gold") / 100) * (1 + 0.25 * S.pupg.pgold) * (1 + 0.15 * T("p1")) * (1 + 0.2 * T("p6")) * (1 + petPv("gold") / 100) * (1 + affSum("orA") / 100) * (1 + gemSum("gold") / 100) * (evWeekend() ? 2 : 1) * (frenzyT > 0 ? 3 : 1) * (gNow() < (S.goldBoost || 0) ? 2 : 1) * (buffOn("pluie") ? SKILLS.pluie.power(T("pluie")) : 1) * (1 + accSum("gold") / 100) * rPow("gold") * 1.1 /* v62 : +10 % d'or pour tout le monde */
 };
 
 // Les stats du héros sont recalculées une seule fois par image (au lieu de des dizaines de fois)
@@ -1054,6 +1119,7 @@ const modeOpen = m => m <= 3 ? (m === 0 || !!(S.modeDone || {})[m - 1] || (m <= 
 function switchMode(m) {
   if (tower) { toast("Quitte d'abord la Tour"); return; } if (!modeOpen(m) || m === (S.mode || 0)) return;
   S.modeProg = S.modeProg || {}; S.modeProg[S.mode || 0] = { level: S.level, maxLevel: S.maxLevel };
+  if (!S.modeProg[m] && S.modeStart && S.modeStart[m] == null && !(S.modeDone || {})[m]) S.modeStart[m] = Math.round(S.playSec || 0); // v78.2 : 1er passage dans ce mode
   const P0 = S.modeProg[m] || { level: 1, maxLevel: 1 }; S.mode = m; S.diff = m >= 2 ? 1 : 0; S.runSec = 0;
   S.level = P0.level; S.maxLevel = P0.maxLevel; S.kills = 0; S.auto = true; bossTimer = 0; respawn = 0; hero.dead = 0; statF++; layerKey = "";
   hero.hp = P.maxHp(); spawnMonster(); refreshAll(); save(); sfx("rare");
@@ -1122,6 +1188,21 @@ const ELITE = {
   regen:    { n: "Élite vivace", i: "💚", c: "#52ffa0", d: "vivace (se soigne en continu)" },
   explosif: { n: "Élite instable", i: "💥", c: "#ff6a3a", d: "instable (explose en mourant)" }
 };
+// v78.2 : Créatures de la Brume — elles rôdent dans toutes les zones (choix C1 du propriétaire)
+const BRUME = {
+  normal: [["esprit", "Esprit Errant", "#3fd0ff", 0], ["loupspec", "Loup Spectral", "#38c8ff", 0], ["golemb", "Golem Brumeux", "#46e0e8", 5], ["ombrev", "Ombre Vagabonde", "#a066ff", 5]],
+  elite: [["loupdechu", "Loup Déchu", "#9a5cff"], ["chevalier", "Chevalier Spectral", "#a070ff"], ["plantec", "Plante Corrompue", "#b05cff"], ["oeilm", "Œil Maudit", "#9d4dff"]],
+  boss: [["dragonf", "Dragon Fantôme", "#a35cff"], ["colosse", "Sentinelle Runique", "#30d8f0"], ["seigneur", "Monarque Voilé", "#a855ff"], ["arbrem", "Arbre Maudit", "#b04cff"]]
+};
+const BRUME_ALL = [...BRUME.normal, ...BRUME.elite, ...BRUME.boss], BRUME_T = Object.fromEntries(BRUME_ALL.map(b => [b[0], b]));
+const BRUME_CH = { normal: 1 / 12, elite: 0.5, boss: 1 / 3 }; // normaux : 1 monstre sur 12 · élites dès la zone 3 : 1 sur 2 · boss des 10 niveaux en zones 6-10 : 1 sur 3
+function brumePick(l, boss, zb, elite) {
+  if (tower || zb) return null; const zi = zoneIdx(l);
+  if (boss) return zi >= 5 && Math.random() < BRUME_CH.boss ? pick(BRUME.boss) : null;
+  if (elite) return zi >= 2 && Math.random() < BRUME_CH.elite ? pick(BRUME.elite) : null;
+  if (Math.random() < BRUME_CH.normal) { const ok = BRUME.normal.filter(b => (zi >= 5) === (b[3] >= 5)); return pick(ok); }
+  return null;
+}
 function makeMonster(n) {
   const l = S.level, z = zoneOf(l), boss = isBossLvl(l), zb = isZoneBoss(l), k = n - 1;
   const r = seeded(Math.floor(Math.random() * 1e9) + 1);
@@ -1139,7 +1220,10 @@ function makeMonster(n) {
     born: gameT, wobble: r() * 6, blinkEvery: 2.5 + r() * 3, atkTimer: 1.2, flash: 0, shake: 0, squash: 0, bite: 0, dying: 0, spawnT: 0,
     scale: (zb ? 1.7 : boss ? 1.4 : rare ? 1.15 : 0.85 + r() * 0.3) * WAVE.size[k] };
   mon.iris = pick(["#3a6ea5", "#5a3a8a", "#2a7a5a", "#8a4a2a", "#a03a5a"]);
-  if (elite) { mon.name = ELITE[elite].n + " " + mon.name.split(" ")[0]; mon.scale *= 1.15; setTimeout(() => toast(ELITE[elite].i + " Monstre élite : " + ELITE[elite].d), 200); }
+  const br = !rare ? brumePick(l, boss, zb, elite) : null;
+  if (br) { mon.type = br[0]; mon.color = br[2]; mon.brume = true; mon.hat = null; mon.horns = false; mon.name = br[1] + (elite ? " " + ELITE[elite].n.split(" ")[1] : ""); }
+  if (br && !(S.bestiary || {})[br[0]]) setTimeout(() => toast("🌫️ Une créature de la Brume : <b>" + br[1] + "</b> ! (Journal → Bestiaire)"), 400);
+  if (elite) { if (!br) mon.name = ELITE[elite].n + " " + mon.name.split(" ")[0]; mon.scale *= 1.15; setTimeout(() => toast(ELITE[elite].i + " Monstre élite : " + ELITE[elite].d), 200); }
   if (rare) { mon.color = "#ffd166"; mon.hat = "couronne"; setTimeout(() => toast(ic("coin") + " Un monstre doré apparaît !"), 200); sfx("rare"); }
   return mon;
 }
@@ -1232,6 +1316,7 @@ function killMonster() {
   }
   if (S.level > MAX_LEVEL) S.level = MAX_LEVEL;
   if (S.level > S.maxLevel) { S.maxLevel = S.level; if (wasBoss) { if (treeAutoFill()) setTimeout(() => toast("🔁 Point de compétence replacé automatiquement"), 1400); else setTimeout(() => toast("✨ +1 point de compétence ! (onglet Compétences)"), 1400); } }
+  { const mm = S.mode || 0; S.modeBest = S.modeBest || {}; if (S.maxLevel > (S.modeBest[mm] || 0)) S.modeBest[mm] = S.maxLevel; } // v78.2 : record de chaque mode (classement)
   if (S.maxLevel > S.best) { const was = S.best; S.best = S.maxLevel; if (was < VB_MIN && S.best >= VB_MIN) setTimeout(() => modal("🌑 Une présence dans le Néant…", '<img src="' + VB_IMG_SRC + '" style="width:200px;max-width:70%;filter:drop-shadow(0 0 14px #9b3cff)"><br><b style="color:#c77dff">Le Seigneur du Néant</b> s\'est réveillé !<br><br>Affronte-le dans <b>Journal → Événements</b>. Il revient 3 heures après chaque défaite.', [{ t: "Plus tard", alt: true }, { t: "L'affronter !", f: startVoidBoss }]), 1800); if (was < REB_MIN && S.best >= REB_MIN) setTimeout(() => toast(PERLE + " La Renaissance est débloquée !"), 2800); }
   if (!pack.some(m => m !== mon && m.hp > 0 && m.dying <= 0)) respawn = wasBoss ? 0.6 : 0.35; // courte marche jusqu'à la vague suivante
   refreshTop(); refreshUpgButtons();
@@ -1554,6 +1639,14 @@ function refreshPupg() {
     d.appendChild(b); list.appendChild(d);
   }
 }
+const fmtPlay = sec => { const m = Math.max(1, Math.round(sec / 60)); return m >= 60 ? Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") : m + " min"; };
+function modeTimeTxt(k) { // v78.2 : « ✓ fini en 3 h 12 » / « en cours depuis 1 h 05 » (temps de jeu dans ce mode)
+  const st = (S.modeStart || {})[k], fin = (S.modeFin || {})[k];
+  if (st == null) return "";
+  if (fin != null && fin >= st) return '<em class="mt">✓ fini en ' + fmtPlay(fin - st) + "</em>";
+  if (k === (S.mode || 0) && !(S.modeDone || {})[k]) return '<em class="mt now">en cours depuis ' + fmtPlay((S.playSec || 0) - st) + "</em>";
+  return "";
+}
 function cpmLine(g) { // v78 : Cristaux par minute de la manche, pour savoir quand renaître
   const rm = (S.runSec || 0) / 60; if (g <= 0 || rm < 1) return "";
   const c = g / rm, best = S.bestCpm || 0, slow = best > 0 && rm >= 5 && c < 0.7 * best;
@@ -1581,7 +1674,7 @@ function refreshReb() {
     const m = document.createElement("div"); m.className = "modeBox"; const cur = S.mode || 0, mx = Math.max(3, cur, ...Object.keys(S.modeProg || {}).map(Number).filter(k => modeLegacy(k)));
     let h = '<b class="t">' + modeIcon(cur) + " Mode " + modeName(cur) + "</b><br>Chaque mode garde son propre niveau : change quand tu veux, tu ne perds rien. Termine le niveau 1000 d'un mode pour débloquer le suivant.<div class=\"modeList\">";
     for (let k = 0; k <= mx; k++) { const op = modeOpen(k), mm = modeMul(k), pr = (S.modeProg || {})[k];
-      h += '<button class="modeChip' + (k === cur ? " on" : "") + (op ? "" : " lockd") + '" data-mode="' + k + '"' + (op ? "" : " disabled") + "><b>" + modeIcon(k) + " " + modeName(k) + "</b><small>" + (op ? (k === cur ? "en cours · niv. " + S.level : pr ? "niv. " + pr.maxLevel : "niv. 1") + " · ×" + fmt(mm.gold) + " or" : "🔒 termine " + modeName(k - 1)) + "</small></button>"; }
+      h += '<button class="modeChip' + (k === cur ? " on" : "") + (op ? "" : " lockd") + '" data-mode="' + k + '"' + (op ? "" : " disabled") + "><b>" + modeIcon(k) + " " + modeName(k) + "</b><small>" + (op ? (k === cur ? "en cours · niv. " + S.level : pr ? "niv. " + pr.maxLevel : "niv. 1") + " · ×" + fmt(mm.gold) + " or" : "🔒 termine " + modeName(k - 1)) + "</small>" + (op ? modeTimeTxt(k) : "") + "</button>"; }
     m.innerHTML = h + "</div>"; box.appendChild(m);
     m.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { const k = +b.dataset.mode; if (k === cur) return; modal(modeIcon(k) + " Mode " + modeName(k) + " ?", "Tu passes en mode <b>" + modeName(k) + "</b>. Ton niveau actuel en " + modeName(cur) + " est gardé.", [{ t: "Annuler", alt: true }, { t: "Changer", f: () => switchMode(k) }]); });
   }
@@ -2276,7 +2369,7 @@ function refreshPets() {
     const p = PETS[id], l = S.pets[id] || 0, on = act.includes(id);
     h += '<div class="upg petCard r' + p.rk + (on ? " act" : "") + '">' + (l ? '<canvas data-pet="' + id + '"></canvas>' : '<div class="q">?</div>') + '<div class="upgTxt"><div class="upgName">' + (l ? '<span class="c' + p.rk + '">' + p.name + '</span> <span class="lv">niv. ' + l + "/" + PET_MAX + "</span>" : "???") + '</div><div class="petRar c' + p.rk + '">' + RARITY[p.rk].name + (on ? ' · <span class="petOn">ACTIF</span>' : "") + '</div><div class="upgDesc">' +
       (l ? p.info + "<br>Attaque : " + Math.round(p.atk(l) * 100) + "% de la tienne · " + p.pasTxt + " +" + (p.flat ? fmtDec(p.pv(l)) : p.pv(l) + "%") : "Se trouve à partir de : " + ZONES[p.zone].name) + "</div></div>" +
-      (l ? (S.exp[id] ? (expDone(id) ? '<button class="buy" data-claim="' + id + '">Récupérer</button>' : '<span class="expLeft">En expédition<br>' + fmtLeft(S.exp[id].end - Date.now()) + "</span>") : '<button class="buy' + (on ? " alt" : "") + '" data-tog="' + id + '">' + (on ? "Retirer" : "Activer") + "</button>") : "") + "</div>";
+      (l ? (S.exp[id] ? (expDone(id) ? '<button class="buy" data-claim="' + id + '">Récupérer</button>' : '<span class="expLeft">En expédition<br>' + fmtLeft(S.exp[id].end - gNow()) + "</span>") : '<button class="buy' + (on ? " alt" : "") + '" data-tog="' + id + '">' + (on ? "Retirer" : "Activer") + "</button>") : "") + "</div>";
     if (l) { const r = petR(id); h += '<div class="expRow"><span>✨ Éveil : <b class="c' + [0, 1, 2, 3, 7, 8][r] + '">' + RARITY[[0, 1, 2, 3, 7, 8][r]].name + "</b>" + (r > p.rar ? " (base " + RARITY[p.rk].name + ")" : "") + "</span>" + (r < 5 ? '<button class="smallBtn" data-awk="' + id + '">Éveiller · ' + AME_PET(r) + " 👻</button>" : "<span>MAX</span>") + "</div>"; }
     if (l && !on && !S.exp[id]) h += '<div class="expRow"><span>' + ic("rocket") + " Envoyer " + p.name + " en expédition :</span>" + EXP_H.map(x => '<button class="smallBtn" data-exp="' + id + '" data-h="' + x + '">' + x + " h</button>").join("") + "</div>";
   }
@@ -2542,7 +2635,7 @@ function autoFuse() { // fusion automatique (option de la Forge)
   if (made.length) { const best = made.reduce((x, y) => y.rar > x.rar ? y : x); toast(ic("anvil") + " Fusion auto : " + made.length + " objet" + (made.length > 1 ? "s" : "") + " créé" + (made.length > 1 ? "s" : "") + ' (meilleur : <span class="c' + best.rar + '">' + RARITY[best.rar].name + "</span>)"); if (curSub("b") === "sForge") refreshForge(); }
 }
 function fuse(rar, forced, silent) {
-  const list = forced || S.inv.filter(i => i.rar === rar && !i.lock).sort((a, b) => a.val - b.val).slice(0, FUSE_N);
+  const list = forced || S.inv.filter(i => i.rar === rar && fuseOk(i)).sort((a, b) => a.val - b.val).slice(0, FUSE_N);
   if (list.length < FUSE_N || rar > FUSE_TOP) return;
   if (fuseLocked(rar)) { if (!silent) toast(ic("lock") + " Finis d'abord les 1000 niveaux pour fusionner en " + RARITY[rar + 1].name); return; }
   S.inv = S.inv.filter(i => !list.includes(i));
@@ -2563,9 +2656,9 @@ function fuse(rar, forced, silent) {
   refreshForge(); refreshBag(); save();
 }
 function refreshForge() {
-  let h = '<div class="secTitle" style="margin-top:4px"><span>' + ic("anvil") + ' Fusion</span></div><div class="hint">Fusionne <b>' + FUSE_N + ' objets</b> de la même rareté pour obtenir 1 objet de la rareté supérieure. Les ' + FUSE_N + ' moins bons sont utilisés. À partir d\'Épique, la fusion peut <b>échouer</b> : les objets sont alors détruits (tu récupères leur prix de vente).<br>' + ic("lock") + ' Émeraude, Saphir et Mythique : il faut avoir fini les 1000 niveaux. Le Divin ne s\'obtient que par les événements.</div>';
+  let h = '<div class="secTitle" style="margin-top:4px"><span>' + ic("anvil") + ' Fusion</span></div><div class="hint">Fusionne <b>' + FUSE_N + ' objets</b> de la même rareté pour obtenir 1 objet de la rareté supérieure. Les ' + FUSE_N + ' moins bons sont utilisés (jamais ceux avec un 🔒, améliorés (+) ou avec des gemmes). À partir d\'Épique, la fusion peut <b>échouer</b> : les objets sont alors détruits (tu récupères leur prix de vente).<br>' + ic("lock") + ' Émeraude, Saphir et Mythique : il faut avoir fini les 1000 niveaux. Le Divin ne s\'obtient que par les événements.</div>';
   for (let r = 0; r <= FUSE_TOP; r++) {
-    const n = S.inv.filter(i => i.rar === r && !i.lock).length, lk = fuseLocked(r);
+    const n = S.inv.filter(i => i.rar === r && fuseOk(i)).length, lk = fuseLocked(r);
     h += '<div class="upg' + (lk ? " fuseLk" : "") + '"><div class="fuseRow"><span class="c' + r + '">' + FUSE_N + " " + RARITY[r].name + "</span> → <span class=\"c" + (r + 1) + '">1 ' + RARITY[r + 1].name + '</span><br><span class="upgDesc">' + (lk ? ic("lock") + " Finis les 1000 niveaux" : "Dans ton sac : " + n + " · réussite <b style=\"color:" + (FUSE_CH[r] < 1 ? "#ff8a8a" : "#7fe0a0") + '">' + fusePct(r) + " %</b>") + '</span></div><button class="buy" data-fuse="' + r + '"' + (n < FUSE_N || lk ? " disabled" : "") + ">Fusionner</button></div>";
   }
   const af = S.autoFuse;
@@ -2583,6 +2676,7 @@ function refreshForge() {
 const BEST_GOAL = [10, 100, 1000], BOSS_GOAL = [1, 5, 20];
 function bestStars() {
   let s = 0;
+  for (const b of BRUME_ALL) { const k = S.bestiary[b[0]] || 0; s += (BRUME.boss.includes(b) ? BOSS_GOAL : BEST_GOAL).filter(g => k >= g).length; } // v78.2
   ZONES.forEach((z, zi) => { z.types.forEach(ty => { const k = S.bestiary[ty] || 0; s += BEST_GOAL.filter(g => k >= g).length; }); const b = S.bestiary["zb" + zi] || 0; s += BOSS_GOAL.filter(g => b >= g).length; });
   return s;
 }
@@ -2595,9 +2689,10 @@ function monThumb(c, type, color, boss) {
 function refreshBestiary() {
   const stars = bestStars();
   let h = '<div class="treeHead"><div><b style="font-size:20px;color:#ffd166">' + stars + ' ★</b> · bonus d\'attaque <b>+' + stars + '%</b><br><span style="font-size:11px;color:#9a98ad">1 étoile à 10, 100 et 1 000 victoires par espèce (1, 5 et 20 pour les boss de zone)</span></div></div>';
-  ZONES.forEach((z, zi) => {
-    h += '<div class="secTitle" style="color:#e8e6f0">' + z.name + "</div><div class=\"bestGrid\">";
-    const entries = z.types.map(ty => ({ key: ty, type: ty, name: TYPE_NAMES[ty][0], goal: BEST_GOAL, color: z.mon[0], boss: false })).concat([{ key: "zb" + zi, type: z.types[0], name: ZONE_BOSS[zi], goal: BOSS_GOAL, color: z.mon[1], boss: true }]);
+  const brumeSec = { name: "🌫️ Créatures de la Brume", note: "Elles rôdent dans toutes les zones", entries: BRUME_ALL.map(b => ({ key: b[0], type: b[0], name: b[1], goal: BRUME.boss.includes(b) ? BOSS_GOAL : BEST_GOAL, color: b[2], boss: BRUME.boss.includes(b) })) }; // v78.2
+  [brumeSec].concat(ZONES.map((z, zi) => ({ name: z.name, entries: z.types.map(ty => ({ key: ty, type: ty, name: TYPE_NAMES[ty][0], goal: BEST_GOAL, color: z.mon[0], boss: false })).concat([{ key: "zb" + zi, type: z.types[0], name: ZONE_BOSS[zi], goal: BOSS_GOAL, color: z.mon[1], boss: true }]) }))).forEach(sec => {
+    h += '<div class="secTitle" style="color:#e8e6f0">' + sec.name + (sec.note ? ' <span style="font-size:11px;color:#9a98ad;font-weight:400">· ' + sec.note + "</span>" : "") + "</div><div class=\"bestGrid\">";
+    const entries = sec.entries;
     for (const e of entries) {
       const k = S.bestiary[e.key] || 0, st = e.goal.filter(g => k >= g).length, gold = S.bestiary["or_" + e.key] || 0;
       h += '<div class="bestCell' + (k ? "" : " unk") + (e.boss ? " bb" : "") + '">' + (k ? '<canvas data-mt="' + e.type + '" data-mc="' + e.color + '" data-mb="' + (e.boss ? 1 : 0) + '"></canvas>' : '<div class="q">?</div>') +
@@ -2687,7 +2782,30 @@ const QPOOL = [
   { type: "elite", txt: n => "Vaincre " + n + " monstre" + (n > 1 ? "s" : "") + " élite" + (n > 1 ? "s" : ""), n: [1, 2, 3] },
   { type: "gob",   txt: n => "Attraper " + n + " gobelin" + (n > 1 ? "s" : "") + " voleur" + (n > 1 ? "s" : ""), n: [1, 1, 2] }
 ];
-const dayKey = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+// v78.3 anti-glitch : l'heure du jeu ne recule jamais. Reculer la date du téléphone ne rend plus la Roue, les quêtes du jour,
+// la connexion ou les essais du boss de clan à nouveau disponibles (ils reviennent quand la vraie date rattrape la plus avancée vue).
+let srvOff = null; // écart entre la vraie heure (serveur de la sauvegarde en ligne) et l'heure du téléphone
+function gNow() { const n = Date.now() + (srvOff || 0); if (!(S.tMax > 0) || n > S.tMax) S.tMax = n; return S.tMax; }
+// v78.3 : protection des joueurs honnêtes. À chaque sauvegarde en ligne réussie, le serveur donne la vraie heure :
+// le jeu l'utilise, et si son heure était en avance (téléphone mal réglé), il se recale sans rien faire perdre :
+// les minuteries (expéditions, coffre AFK, Seigneur du Néant, Or ×2) sont décalées d'autant, et un jour « du futur »
+// déjà utilisé (Roue, quêtes, connexion, boss de clan…) compte pour aujourd'hui (pas de récompense en double).
+const keyT = k => { const m = /^(\d+)-(\d+)-(\d+)$/.exec(k || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]).getTime() : 0; };
+function srvSync(iso) {
+  const t = Date.parse(iso); if (!isFinite(t)) return;
+  srvOff = t - Date.now();
+  const shift = (S.tMax || 0) - t; if (!(shift > 2 * 3600e3)) return;
+  for (const id in S.exp || {}) if (S.exp[id] && okNum(S.exp[id].end)) S.exp[id].end -= shift;
+  for (const k of ["vbNext", "goldBoost", "lastSeen"]) if (okNum(S[k]) && S[k] > 0) S[k] -= shift;
+  S.tMax = t;
+  const today = dayKey(), tT = keyT(today), fut = k => keyT(k) > tT;
+  if (fut(S.wheelDay)) S.wheelDay = today; if (fut(S.invDay)) S.invDay = today;
+  if (S.login && fut(S.login.last)) S.login.last = today; if (S.daily && fut(S.daily.day)) S.daily.day = today;
+  if (S.cbDay && fut(S.cbDay.d)) S.cbDay.d = today; if (S.autoUp && fut(S.autoUp.day)) S.autoUp.day = today;
+  const wk0 = weekKey(); for (const o of [S.wkd, S.cbClaim, S.cqClaim]) if (o && o.k > wk0) o.k = wk0;
+  save();
+}
+const dayKey = () => { const d = new Date(gNow()); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
 function ensureDaily() {
   if (S.daily && S.daily.day === dayKey()) return;
   const hasSkill = Object.keys(SKILLS).some(id => T(id) > 0);
@@ -2718,7 +2836,7 @@ function refreshQuests() {
     q.claimed = true; const g = qGold(q); S.gold += g; S.perles += q.d + 1; S.stats.quests++; addAmes(q.d + 1, null);
     sfx("coin"); toast("+" + fmt(g) + " " + COIN + "  +" + (q.d + 1) + " " + PERLE); refreshQuests(); refreshTop(); updateJournalDot(); save();
   });
-  const qb = $("qBonus"); if (qb) qb.onclick = () => { if (S.daily.bonus || !all) return; S.daily.bonus = true; S.perles += 5; addAmes(4, null); sfx("rare"); toast("Bonus du jour : +5 " + PERLE + " et +4 👻"); refreshQuests(); refreshTop(); updateJournalDot(); save(); };
+  const qb = $("qBonus"); if (qb) qb.onclick = () => { if (S.daily.bonus || !S.daily.q.every(q => q.claimed)) return; /* v78.3 : revérifié au clic (le jour a pu changer, panneau ouvert) */ S.daily.bonus = true; S.perles += 5; addAmes(4, null); sfx("rare"); toast("Bonus du jour : +5 " + PERLE + " et +4 👻"); refreshQuests(); refreshTop(); updateJournalDot(); save(); };
 }
 function updateJournalDot() {
   const t = document.querySelector('.tab[data-p="pJour"]'); if (!t) return;
@@ -2786,19 +2904,21 @@ function xferStop() { try { if (xfer && xfer.peer) xfer.peer.destroy(); } catch 
 function showBackups() {
   let list = []; try { list = JSON.parse(localStorage.getItem(BAK()) || "[]"); } catch (e) {}
   if (!list.length) { modal("🛟 Sauvegardes de secours", "Aucune sauvegarde de secours pour l'instant. Le jeu en garde une à chaque lancement (et une par jour sur les derniers jours).", [{ t: "OK" }]); return; }
-  modal("🛟 Sauvegardes de secours", "Le jeu garde une copie de ta partie à chaque lancement. Choisis celle à remettre :<br><br>" + list.map((e, i) => '<button class="smallBtn bakRow" data-bk="' + i + '">' + new Date(e.t).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + " · niveau " + e.lvl + " · record " + e.best + (e.reb ? " · " + e.reb + " renaissance(s)" : "") + "</button>").join("") + "<br><b class='worse'>Ta partie actuelle sera remplacée.</b>", [{ t: "Fermer", alt: true }]);
+  modal("🛟 Sauvegardes de secours", "Le jeu garde une copie de ta partie à chaque lancement. Choisis celle à remettre :<br><br>" + list.map((e, i) => '<button class="smallBtn bakRow" data-bk="' + i + '">' + new Date(e.t).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + " · niveau " + e.lvl + " · record " + e.best + (e.reb ? " · " + e.reb + " renaissance(s)" : "") + (e.pin ? " · avant remplacement" : "") + "</button>").join("") + "<br><b class='worse'>Ta partie actuelle sera remplacée.</b>", [{ t: "Fermer", alt: true }]);
   document.querySelectorAll("[data-bk]").forEach(b => b.onclick = () => {
     const e = list[+b.dataset.bk]; if (!e) return;
     const when = new Date(e.t).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
     closeModal();
     setTimeout(() => modal("⚠️ Remplacer ta partie ?", "Tu vas <b>perdre ta partie actuelle</b> :<br>niveau <b>" + fmt(S.maxLevel) + "</b> · record " + fmt(S.best || 1) + (S.rebirths ? " · " + S.rebirths + " renaissance(s)" : "") +
       "<br><br>Elle sera remplacée par la sauvegarde du <b>" + when + "</b> :<br>niveau <b>" + e.lvl + "</b> · record " + e.best + (e.reb ? " · " + e.reb + " renaissance(s)" : "") +
-      "<br><br><b class='worse'>Tu ne pourras pas annuler.</b>",
-      [{ t: "Annuler", alt: true }, { t: "Oui, remplacer", f: () => { saveLock = true; localStorage.setItem(SAVE_KEY, e.raw); location.reload(); } }]), 200);
+      "<br><br>Ta partie actuelle restera dans cette liste (copie « avant remplacement »).",
+      [{ t: "Annuler", alt: true }, { t: "Oui, remplacer", f: () => { save(); backupRaw(localStorage.getItem(SAVE_KEY) || "", true); saveLock = true; localStorage.setItem(SAVE_KEY, e.raw); location.reload(); } }]), 200);
   });
 }
 function sendAccount() {
-  const code = acctCode();
+  // v78.3 sécurité : code neuf et aléatoire à chaque envoi (avant : le code du compte, visible par les membres du clan,
+  // qui pouvaient alors recevoir la partie et sa clé secrète en ligne)
+  const r = new Uint8Array(6); crypto.getRandomValues(r); const code = Array.from(r, x => ACCT_ABC[x % 32]).join("");
   modalForce = true;
   modal("📤 Envoyer ma partie", "Sur ton <b>autre téléphone</b>, ouvre Brumeria puis <b>⚙️ Options → Récupérer</b> et tape ce code :<br><br><b class='acctBig'>" + code + "</b><br><span id='xferSt' style='color:#9fd0ff'>Préparation…</span><br><br><small style='color:#9a98ad'>Garde cette fenêtre ouverte pendant le transfert. Les deux téléphones ont besoin d'internet. Ta partie reste aussi sur ce téléphone.</small>", [{ t: "Fermer", f: xferStop }]);
   modalForce = false;
@@ -2808,8 +2928,10 @@ function sendAccount() {
     const peer = mkPeer(ACCT_PREFIX + code); xfer = { peer };
     peer.on("open", () => st("En attente de l'autre téléphone…"));
     peer.on("error", e => st(e && e.type === "unavailable-id" ? "Ce code est déjà ouvert ailleurs : ferme l'autre fenêtre « Envoyer » et réessaie." : "<span class='worse'>Connexion impossible. Vérifie internet.</span>"));
+    let sent = false;
     peer.on("connection", c => {
-      c.on("open", () => { save(); const raw = localStorage.getItem(SAVE_KEY); c.send({ t: "save", v: GAME_VER, data: raw }); st("<b style='color:#52d17c'>✓ Partie envoyée !</b> Tu peux fermer."); sfx("rare"); });
+      c.on("open", () => { if (sent) { try { c.close(); } catch (e) {} return; } sent = true; // une seule fois
+        save(); const raw = localStorage.getItem(SAVE_KEY); c.send({ t: "save", v: GAME_VER, data: raw }); st("<b style='color:#52d17c'>✓ Partie envoyée !</b> Tu peux fermer."); sfx("rare"); });
     });
   }).catch(() => st("<span class='worse'>Impossible de charger le transfert : il faut internet.</span>"));
 }
@@ -2827,7 +2949,7 @@ function recvAccount() {
           const c = peer.connect(ACCT_PREFIX + code, { reliable: true });
           c.on("data", m => {
             clearTimeout(to);
-            try { const d = JSON.parse(m.data); if (!d || typeof d.level !== "number") throw 0; st("<b style='color:#52d17c'>✓ Partie reçue !</b> Chargement…"); saveLock = true; localStorage.setItem(SAVE_KEY, JSON.stringify(d)); xferStop(); setTimeout(() => location.reload(), 600); }
+            try { const d = JSON.parse(m.data); if (!d || typeof d.level !== "number") throw 0; st("<b style='color:#52d17c'>✓ Partie reçue !</b> Chargement…"); save(); backupRaw(localStorage.getItem(SAVE_KEY) || "", true); saveLock = true; localStorage.setItem(SAVE_KEY, JSON.stringify(d)); xferStop(); setTimeout(() => location.reload(), 600); }
             catch (e) { st("<span class='worse'>La partie reçue est abîmée, réessaie.</span>"); }
           });
         });
@@ -2861,6 +2983,7 @@ function cloudPayload() { // la partie telle qu'elle est sauvegardée sur le té
 function cloudReplace(data, key, rb, msg) { // remplace la partie du téléphone par celle du serveur, puis recharge
   if (!data || typeof data.level !== "number") return;
   data.cloud = { key, rb: rb || 0, t: Date.now() };
+  save(); backupRaw(localStorage.getItem(SAVE_KEY) || "", true); // v78.3 : la partie remplacée reste dans les sauvegardes de secours
   saveLock = true; try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); } catch (e) { saveLock = false; toast("⚠️ Stockage plein : impossible de charger la partie"); return; }
   if (msg) toast(msg); setTimeout(() => location.reload(), 700);
 }
@@ -2870,7 +2993,7 @@ function cloudSync(force, leaving) {
   cloudBusy = true;
   return cloudRpc("brumeria_save", { p_key: key, p_data: data, p_ver: Math.floor(GAME_VER), p_rb: c.rb || 0, p_force: !!force }, leaving).then(r => {
     cloudErr = 0;
-    if (r && r.ok) { c.t = Date.now(); c.rb = r.rb || c.rb || 0; refreshCloud(); return; }
+    if (r && r.ok) { srvSync(r.updated_at); c.t = Date.now(); c.rb = r.rb || c.rb || 0; refreshCloud(); if (!leaving) rankSubmit(false); return; }
     if (r && r.err === "rollback") { cloudReplace(r.data, key, r.rb, "⏪ Ta partie a été remise en arrière suite à un bug corrigé."); return; }
     if (r && r.err === "ancienne" && !leaving && !cloudAsked) { cloudAsked = true;
       const when = new Date(r.updated_at).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
@@ -2903,7 +3026,7 @@ function cloudRecover() {
       cloudRpc("brumeria_load", { p_key: key }).then(l => {
         if (!l || !l.ok) { st("<span class='worse'>Aucune partie trouvée avec cette clé.</span>"); return; }
         const d = l.data || {}; st("<b style='color:#52d17c'>✓ Partie trouvée</b> : record " + fmt(d.best || 1) + (d.rebirths ? " · " + d.rebirths + " renaissance(s)" : "") + ". Chargement…");
-        backupRaw(localStorage.getItem(SAVE_KEY) || ""); cloudReplace(d, key, l.rb, "☁️ Partie récupérée !");
+        cloudReplace(d, key, l.rb, "☁️ Partie récupérée !");
       }).catch(() => st("<span class='worse'>Connexion impossible. Vérifie internet.</span>"));
     } }]);
   modalForce = false;
@@ -3338,7 +3461,7 @@ const dayKeyOf = d => d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDa
 function checkLogin() {
   const today = dayKey();
   if (S.login.last !== today) {
-    const y = new Date(); y.setDate(y.getDate() - 1);
+    const y = new Date(gNow()); y.setDate(y.getDate() - 1);
     S.login.day = S.login.last === dayKeyOf(y) ? (S.login.day % 7) + 1 : 1;
     S.login.last = today; S.login.claimed = false; save();
   }
@@ -3365,7 +3488,7 @@ const WHEEL = [ // [texte, couleur, poids, gain]
   ["Or", "#ffd166", 26, () => { const g = farmGold() * 150 * P.goldMult(); S.gold += g; return "+" + fmt(g) + " " + COIN; }],
   ["Âmes", "#b89aff", 14, () => { addAmes(3, null); return "+3 Âmes de Brume 👻"; }],
   ["Gemme", "#52ffa0", 14, () => { const g = randGem(); addGem(g, 2); return GEMS[g].name + " niv. 2"; }],
-  ["Or ×2", "#ff9a3a", 12, () => { S.goldBoost = Math.max(Date.now(), S.goldBoost || 0) + 15 * 60000; return "Or ×2 pendant 15 minutes !"; }],
+  ["Or ×2", "#ff9a3a", 12, () => { S.goldBoost = Math.max(gNow(), S.goldBoost || 0) + 15 * 60000; return "Or ×2 pendant 15 minutes !"; }],
   ["Cristaux", "#c39bff", 12, () => { const c = Math.max(5, Math.round(perlesFor(Math.max(REB_MIN, S.best)) * 0.03)); S.perles += c; S.totalPerles += c; return "+" + fmt(c) + " " + PERLE; }],
   ["Gros or", "#ffe08a", 10, () => { const g = farmGold() * 400 * P.goldMult(); S.gold += g; return "+" + fmt(g) + " " + COIN + " !"; }],
   ["Objet", "#7cc4ff", 9, () => { const it = makeItem(Math.random() < 0.2 ? 4 : 3, S.maxLevel); if (S.inv.length < bagMax()) { S.inv.push(it); countRar(it.rar); return it.name + ' (<span class="c' + it.rar + '">' + RARITY[it.rar].name + "</span>)"; } S.gold += sellPrice(it); return "Sac plein : objet vendu"; }],
@@ -3392,7 +3515,7 @@ function eventsHtml() {
   h += '<div class="evRow' + (evWeekend() ? " on" : "") + '"><span>' + ic("coins") + " <b>Week-end doré</b><br><small>Or ×2 le samedi et le dimanche</small></span><em>" + (evWeekend() ? "ACTIF" : "samedi") + "</em></div>";
   h += '<div class="evRow' + (evInvasion() ? " on" : "") + '"><span>' + ic("crown") + " <b>Invasion de Brume</b><br><small>Un boss géant, le mercredi et le samedi. Gemmes, Cristaux et objet Légendaire.</small></span>" +
     (invasionReady() ? '<button class="buy" id="invBtn">Combattre</button>' : "<em>" + (!evInvasion() ? "mer. / sam." : S.best < TOWER_MIN ? "niv. " + TOWER_MIN : "Fait ✓") + "</em>") + "</div>";
-  const vbLeft = (S.vbNext || 0) - Date.now();
+  const vbLeft = (S.vbNext || 0) - gNow();
   h += '<div class="evRow vbRow' + (vbReady() ? " on" : "") + '"><span>🌑 <b>Le Seigneur du Néant</b><br><small>Boss du Néant, dès le niveau ' + VB_MIN + '. Cristaux, 3 gemmes niv. 3 et un objet ' + (S.diff ? "Émeraude ou Saphir" : "Diamant") + ' garanti. Revient 3 h après sa défaite.</small></span>' +
     (vbReady() ? '<button class="buy vbBtn" id="vbBtn">Affronter</button>' : "<em>" + (!vbUnlocked() ? "niv. " + VB_MIN : "dans " + fmtLeft(vbLeft)) + "</em>") + "</div>";
   h += '<div class="evRow"><span>⚔️ <b>Arène de Brume</b><br><small>Survis aux vagues seul ou avec tes potes (code d\'invitation). Record : vague ' + (S.arenaBest || 0) + "</small></span><button class=\"buy\" id=\"arEvBtn\">Jouer</button></div>";
@@ -3424,10 +3547,10 @@ function invasionWin() {
 
 /* ================== EXPÉDITIONS DE FAMILIERS ================== */
 const EXP_H = [1, 4, 8];
-function expDone(id) { const e = S.exp[id]; return e && Date.now() >= e.end; }
+function expDone(id) { const e = S.exp[id]; return e && gNow() >= e.end; }
 function sendExp(id, h) {
   if (activePets().includes(id)) { toast("Retire d'abord " + PETS[id].name + " des familiers actifs"); return; }
-  S.exp[id] = { end: Date.now() + h * 3600e3, h }; clanWeek("e", 1); sfx("buy"); refreshPets(); save();
+  S.exp[id] = { end: gNow() + h * 3600e3, h }; clanWeek("e", 1); sfx("buy"); refreshPets(); save();
 }
 function expLoot(id, tot) { // donne la récompense d'une expédition terminée et l'ajoute au total
   const e = S.exp[id], l = S.pets[id] || 1, g = farmGold() * 25 * e.h * (1 + 0.1 * l);
@@ -3455,7 +3578,7 @@ function claimAllExp(silent) {
   refreshTop(); updateBagTab(); return t;
 }
 function sendAllExp(h, silent) {
-  const ids = freePets(); for (const id of ids) S.exp[id] = { end: Date.now() + h * 3600e3, h }; clanWeek("e", ids.length);
+  const ids = freePets(); for (const id of ids) S.exp[id] = { end: gNow() + h * 3600e3, h }; clanWeek("e", ids.length);
   if (!silent) { if (ids.length) { sfx("buy"); toast(ic("rocket") + " " + ids.length + " familier" + (ids.length > 1 ? "s partent" : " part") + " en expédition (" + h + " h)"); } else toast("Aucun familier libre : ils sont tous actifs ou déjà partis"); }
   return ids.length;
 }
@@ -3549,7 +3672,7 @@ const VB_MIN = 500, VB_RESPAWN = 3 * 3600 * 1000, VB_TIME = 75, VB_INTRO = 2.6;
 const VB_IMG = new Image(), VB_BG = new Image();
 VB_IMG.src = VB_IMG_SRC; VB_BG.src = VB_BG_SRC;
 const vbUnlocked = () => S.best >= VB_MIN;
-const vbReady = () => vbUnlocked() && Date.now() >= (S.vbNext || 0);
+const vbReady = () => vbUnlocked() && gNow() >= (S.vbNext || 0);
 const vbLevel = () => { const L = Math.max(VB_MIN, S.maxLevel); return isBossLvl(L) ? L - 1 : L; };
 let vbFx = null; // animation d'apparition / de mort
 function startVoidBoss() {
@@ -3575,7 +3698,7 @@ function spawnVoidBoss() {
 }
 function vbWin() {
   const L = mon.vbL || vbLevel(), hd = S.diff ? 1 : 0;
-  S.vbKills = (S.vbKills || 0) + 1; S.vbNext = Date.now() + VB_RESPAWN; addAmes(20, "Seigneur du Néant vaincu");
+  S.vbKills = (S.vbKills || 0) + 1; S.vbNext = gNow() + VB_RESPAWN; addAmes(20, "Seigneur du Néant vaincu");
   const cr = Math.round((10 + Math.floor(L / 50)) * (hd ? HARD.perles : 1)); S.perles += cr; S.totalPerles += cr;
   const gs = []; for (let i = 0; i < 3; i++) { const g = randGem(); addGem(g, 3); gs.push(GEMS[g].name); }
   const rar = hd ? (Math.random() < 0.12 ? 6 : R_EMER) : R_DIAM, it = makeItem(rar, L); S.inv.push(it); countRar(rar);
@@ -5376,6 +5499,289 @@ Object.assign(BODY, {
 });
 
 
+/* ===== v78.2 : Créatures de la Brume (12 créatures, dessinées dans le style des créatures de la Brume) ===== */
+const BR_EC = E => MB_RED ? "#ff3a4a" : E; // yeux rouges en Cauchemar, comme les autres créatures
+Object.assign(BODY, {
+  /* ---------- Monstres normaux ---------- */
+  esprit(m, c, t) { // Esprit Errant : feu follet de brume, grands yeux ronds, traîne de flammes
+    c = mbV(c); const E = mbG(c), B = mbBase(m, c, "#0e1626"), a = mbAtk(m), y0 = -58 + Math.sin(t * 2.6 + m.wobble) * 6, wv = t * 5 + m.wobble, EC = BR_EC(E);
+    mbGlow(0, y0, 58, c, 0.35);
+    for (let i = 0; i < 4; i++) { ctx.save(); ctx.translate(18 + i * 10, y0 + 4 + Math.sin(wv - i) * 4); ctx.rotate(1.35 + Math.sin(wv - i * 0.7) * 0.15); mbFlame(0, 0, 34 - i * 6, 10 - i * 1.5, i % 2 ? c : mix(c, MBK, 0.35), t, i); ctx.restore(); }
+    const body = () => { ctx.beginPath(); ctx.moveTo(-26 - a * 6, y0 + 6); ctx.bezierCurveTo(-30 - a * 6, y0 - 30, 22, y0 - 36, 26, y0 - 4); ctx.quadraticCurveTo(30, y0 + 14, 14, y0 + 20); ctx.quadraticCurveTo(0, y0 + 30 + Math.sin(wv) * 3, -12, y0 + 22); ctx.quadraticCurveTo(-24, y0 + 20, -26 - a * 6, y0 + 6); ctx.closePath(); };
+    mbSkin(body, c, t, { base: B, top: y0 - 32, th: 30, flames: [[-8, y0 + 26, 30, 12, 1], [10, y0 + 22, 24, 10, 3]] });
+    for (const [x, h, s] of [[-10, 22, 0], [4, 30, 2], [16, 18, 4]]) { mbFlame(x, y0 - 26, h, 7, mix(c, MBK, 0.3), t, s); mbFlame(x, y0 - 26, h * 0.65, 4, c, t, s + 1); }
+    const bl = m.flash > 0 ? 0.3 : ((t + m.wobble * 1.7) % 3.7) < 0.11 ? 0.15 : 1;
+    for (const ex of [-12, 6]) { mbGlow(ex, y0 - 4, 15, EC, 0.85); ctx.fillStyle = "#07040d"; ctx.beginPath(); ctx.ellipse(ex, y0 - 4, 7.5, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = EC; ctx.beginPath(); ctx.ellipse(ex - 1, y0 - 4, 5.2, 6.8 * bl, 0, 0, Math.PI * 2); ctx.fill(); if (bl > 0.5) { ctx.fillStyle = "#fff"; circ(ex - 2.6, y0 - 6.8, 1.9); } }
+    if (a > 0.05 || m.flash > 0) mbFangs(-3, y0 + 8, 9, 7, m, 0.2 + a);
+    if (m.horns || m.boss) mbHorns(-2, y0 - 24, 0.75, c);
+    if (m.boss) mbCrown(-2, y0 - 40, 1, c);
+    mbMotes(0, y0 + 10, 44, E, t, 6, 0.1);
+    return y0 - (m.boss ? 58 : 44);
+  },
+  loupspec(m, c, t) { // Loup Spectral : loup bas sur pattes, crinière et oreilles de flammes cyan, veines lumineuses
+    c = mbV(c); const E = mbG(c), B = mbBase(m, c, "#0d1424"), a = mbAtk(m), st = t * 6 + m.wobble, br = Math.sin(t * 3 + m.wobble), L = a * 8, EC = BR_EC(E);
+    const leg = (x, ph, near) => { const s = Math.sin(st + ph); const [fx, fy] = mbLimb(x, -30, 14, 15, Math.PI / 2 + s * 0.3 + (x < 0 ? a * 0.5 : -a * 0.3), x < 0 ? -0.6 : 0.7, near ? 8 : 6.5, near ? 5.5 : 4.5, near ? B : mix(B, "#000000", 0.4), near ? E : null); if (near) mbClaws(fx - 3, fy + 1, Math.PI * 0.85, 0.6, E); };
+    leg(-20, 0, false); leg(26, Math.PI, false);
+    ctx.save(); ctx.translate(40, -46); ctx.rotate(1.1 + Math.sin(t * 4) * 0.2); mbFlame(0, 0, 40, 11, mix(c, MBK, 0.3), t, 5); mbFlame(0, 0, 28, 6, c, t, 6); ctx.restore();
+    const body = () => { ctx.beginPath(); ctx.moveTo(-30 - L, -50); ctx.bezierCurveTo(-16, -60, 24, -58, 42, -48); ctx.bezierCurveTo(48, -34, 36, -26, 24, -27); ctx.lineTo(-18, -27); ctx.bezierCurveTo(-34, -30, -38, -42, -30 - L, -50); ctx.closePath(); };
+    mbSkin(body, c, t, { base: B, top: -60, th: 24, after: () => { mbCrack([-16, -40, -6, -46, 4, -38, 16, -46, 28, -38], E, 1.6); mbCrack([-4, -32, 8, -34], E, 1.2); } });
+    leg(-12, Math.PI, true); leg(32, 0, true);
+    for (let i = 0; i < 7; i++) { const x = -28 + i * 8 - L * (1 - i / 7); mbFlame(x, -52 + i * 0.6, 22 - i * 1.6, 7, mix(c, MBK, 0.25), t, i * 1.3); mbFlame(x, -52 + i * 0.6, 13 - i, 4, E, t, i * 1.3 + 1); }
+    ctx.save(); ctx.translate(-34 - L, -54 + br * 1.5); ctx.rotate(-0.05 + a * 0.15);
+    const hd = () => { ctx.beginPath(); ctx.moveTo(12, -12); ctx.quadraticCurveTo(-4, -18, -14, -8); ctx.lineTo(-32, -2); ctx.lineTo(-30, 4); ctx.lineTo(-10, 5); ctx.quadraticCurveTo(6, 9, 14, 3); ctx.closePath(); };
+    mbSkin(hd, c, t, { base: B, rx: 1.8, ry: 1.8 });
+    for (const d of [0, 1]) { ctx.save(); ctx.translate(d * 8, -14); ctx.rotate(-0.25); mbFlame(0, 0, 18, 5, mix(c, MBK, 0.2), t, d * 2); mbFlame(0, 0, 11, 3, E, t, d * 2 + 1); ctx.restore(); }
+    ctx.save(); ctx.translate(-8, 5); ctx.rotate(0.1 + a * 0.6); ctx.fillStyle = B; mbPoly([4, -2, -22, 0, -20, 5, 6, 4]); ctx.fill(); ctx.fillStyle = "#e6fbff"; for (const x of [-18, -13, -8]) { mbPoly([x, 0, x + 1.4, -4, x + 2.8, 0]); ctx.fill(); } ctx.restore();
+    ctx.fillStyle = "#e6fbff"; for (const x of [-28, -22, -16]) { ctx.beginPath(); ctx.moveTo(x, 4); ctx.lineTo(x + 1.5, 8); ctx.lineTo(x + 3, 4); ctx.fill(); }
+    mbGlow(-12, -6, 14, EC, 0.9); mbEye(-12, -6, 6.6, 3, 0.25, EC, m, t);
+    ctx.restore();
+    if (m.horns || m.boss) mbHorns(-34, -72, 0.8, c);
+    if (m.boss) mbCrown(-34, -86, 1, c);
+    mbMotes(0, -46, 50, E, t, 7, 0.4);
+    return m.boss ? -104 : -82;
+  },
+  golemb(m, c, t) { // Golem Brumeux : rochers qui flottent autour d'un noyau de cristal, poing qui part vers le chasseur
+    c = mbV(c); const E = mbG(c), B = mbBase(m, c, "#1a1a26"), a = mbAtk(m), y0 = -64 + Math.sin(t * 1.8 + m.wobble) * 3, f = t * 2 + m.wobble, EC = BR_EC(E);
+    const rock = (x, y, r, rot, sd) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const p = []; for (let i = 0; i < 7; i++) { const an = i / 7 * Math.PI * 2, k = r * (0.78 + ((i * 37 + sd * 13) % 10) / 40); p.push(Math.cos(an) * k, Math.sin(an) * k); }
+      mbSkin(() => mbPoly(p), c, t, { base: B, rx: 2, ry: 2, after: () => mbCrack([-r * 0.4, -r * 0.2, 0, r * 0.1, r * 0.3, -r * 0.3], mix(E, MBK, 0.3), 1.1) }); ctx.restore(); };
+    const orbit = front => { for (let i = 0; i < 3; i++) { const an = f * 0.8 + i * 2.1; if ((Math.sin(an) >= 0) === front) rock(Math.cos(an) * 54, y0 + 8 + Math.sin(an) * 8, 7, an, i); } };
+    mbGlow(0, -6, 40, c, 0.25);
+    orbit(false);
+    rock(-15, -15 + Math.sin(f) * 2, 13, 0.2, 1); rock(17, -15 + Math.sin(f + 1) * 2, 13, -0.3, 2);
+    rock(40 + Math.sin(f) * 2, y0 + 14, 15, 0.4, 5);
+    rock(0, y0 + 8, 31, Math.sin(f * 0.5) * 0.05, 3);
+    mbGlow(0, y0 + 8, 26, c, 0.9); ctx.save(); ctx.translate(0, y0 + 8); mbSkin(() => mbPoly([0, -12, 8, 0, 0, 12, -8, 0]), c, t, { base: mix(c, MBK, 0.3), rim: "#ffffff", rx: 1, ry: 1 }); ctx.restore();
+    rock(-2, y0 - 30 + Math.sin(f + 0.5) * 2, 17, 0.1, 4);
+    mbShard(4, y0 - 42, 14, 4.5, 0.2, mix(c, MBK, 0.3), E); mbShard(-8, y0 - 41, 10, 3.5, -0.3, mix(c, MBK, 0.3), E);
+    mbGlow(-6, y0 - 30, 12, EC, 0.8); ctx.fillStyle = EC; ctx.beginPath(); ctx.ellipse(-6, y0 - 30, 7, m.flash > 0 ? 1 : 2.6, 0, 0, Math.PI * 2); ctx.fill();
+    rock(-40 - a * 30, y0 + 12 - a * 6 + Math.sin(f + 2) * 3, 16, -0.3, 6);
+    orbit(true);
+    if (m.horns || m.boss) mbHorns(-2, y0 - 44, 0.8, c);
+    if (m.boss) mbCrown(-2, y0 - 56, 1, c);
+    mbMotes(0, y0 + 30, 50, E, t, 5, 0.6);
+    return y0 - (m.boss ? 72 : 56);
+  },
+  ombrev(m, c, t) { // Ombre Vagabonde : petite silhouette encapuchonnée, lanterne de brume tendue vers le chasseur
+    c = mbV(c); const E = mbG(c), B = mbBase(m, c, "#120c1e"), a = mbAtk(m), wv = t * 3 + m.wobble, bob = Math.sin(wv) * 2;
+    const robe = () => { ctx.beginPath(); ctx.moveTo(-14, -54 + bob); ctx.bezierCurveTo(-24, -30, -30, -10, -28, 0); for (let i = 0; i < 6; i++) ctx.lineTo(-28 + (i + 0.5) * 9.5, (i % 2 ? -6 : 2) + Math.sin(wv * 1.5 + i) * 2); ctx.lineTo(28, 0); ctx.bezierCurveTo(26, -14, 20, -36, 14, -54 + bob); ctx.closePath(); };
+    mbLimb(14, -42 + bob, 11, 10, 1.2 + Math.sin(wv) * 0.15, 0.5, 5, 4, mix(B, "#000000", 0.3), null);
+    mbSkin(robe, c, t, { base: B, top: -56, th: 40, flames: [[-14, 2, 30, 10, 1], [12, 2, 36, 11, 3]] });
+    const hood = () => { ctx.beginPath(); ctx.moveTo(-20, -44 + bob); ctx.bezierCurveTo(-22, -70, -2, -84, 10, -94 + bob + Math.sin(wv * 0.7) * 3); ctx.quadraticCurveTo(8, -78, 20, -62 + bob); ctx.quadraticCurveTo(22, -48, 16, -42 + bob); ctx.closePath(); };
+    mbSkin(hood, c, t, { base: mix(B, "#000000", 0.15) });
+    ctx.fillStyle = "#05030a"; ctx.beginPath(); ctx.ellipse(-3, -58 + bob, 12, 11, 0, 0, Math.PI * 2); ctx.fill();
+    mbEyes(-4, -59 + bob, 0.6, E, m, t, 6);
+    const [hx, hy] = mbLimb(-12, -44 + bob, 12, 12, 2.6 - a * 0.3, 0.4 - a * 0.6, 5, 4, B, E);
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(Math.sin(t * 2.5 + m.wobble) * 0.25);
+    ctx.strokeStyle = MBK; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 8); ctx.stroke();
+    mbGlow(0, 16, 22 + a * 12, c, 0.85); ctx.fillStyle = MBK; mbPoly([-6, 8, 6, 8, 5, 24, -5, 24]); ctx.fill(); mbPoly([-8, 24, 8, 24, 6, 27, -6, 27]); ctx.fill();
+    mbFlame(0, 22, 12 + a * 6, 4, c, t, 2); mbFlame(0, 22, 7, 2, "#ffffff", t, 3); ctx.strokeStyle = E; ctx.lineWidth = 1; ctx.strokeRect(-5, 9, 10, 15); ctx.restore();
+    if (m.horns || m.boss) mbHorns(0, -74, 0.75, c);
+    if (m.boss) mbCrown(4, -96, 1, c);
+    mbMotes(0, -30, 40, E, t, 5, 0.8);
+    return m.boss ? -112 : -96;
+  },
+  /* ---------- Monstres élites ---------- */
+  loupdechu(m, c, t) { // Loup Déchu : grand loup cuirassé d'os pâles, crête de plaques, yeux cyan
+    c = mbV(c); const E = mbG(c), B = mbBase(m, c, "#140d22"), a = mbAtk(m), st = t * 5 + m.wobble, br = Math.sin(t * 2.5 + m.wobble), EC = BR_EC("#7ff0ff");
+    const BONE = m.flash > 0 ? "#ffffff" : "#c9c0e0", BONED = "#6d6488";
+    const plate = p => { ctx.fillStyle = BONED; mbPoly(p.map(v => v + 1.6)); ctx.fill(); ctx.fillStyle = BONE; mbPoly(p); ctx.fill(); };
+    const leg = (x, ph, near) => { const s = Math.sin(st + ph); const [fx, fy] = mbLimb(x, -38, 17, 18, Math.PI / 2 + s * 0.25, x < 0 ? -0.5 : 0.6, near ? 10 : 8, near ? 7 : 6, near ? B : mix(B, "#000000", 0.4), near ? E : null); if (near) mbClaws(fx - 3, fy + 1, Math.PI * 0.85, 0.75, E); };
+    leg(-24, 0, false); leg(28, Math.PI, false);
+    for (let i = 0; i < 3; i++) mbFlame(46 + i * 4, -54 + i * 3, 34 - i * 7, 12, i ? c : mix(c, MBK, 0.3), t, i + 5);
+    const body = () => { ctx.beginPath(); ctx.moveTo(-38, -66); ctx.bezierCurveTo(-22, -80, 26, -74, 46, -60); ctx.bezierCurveTo(52, -44, 40, -34, 26, -34); ctx.lineTo(-24, -34); ctx.bezierCurveTo(-42, -38, -46, -54, -38, -66); ctx.closePath(); };
+    mbSkin(body, c, t, { base: B, top: -78, th: 30, flames: [[-14, -32, 26, 13, 1], [16, -32, 30, 13, 3]] });
+    leg(-16, Math.PI, true); leg(34, 0, true);
+    plate([-34, -64, -14, -78, 2, -68, -6, -52, -28, -50]);
+    for (let i = 0; i < 4; i++) { const x = 6 + i * 10; plate([x - 5, -70 + i, x + 1, -88 + i * 3, x + 6, -70 + i]); }
+    mbCrack([-28, -58, -16, -66, -6, -60], c, 1.4);
+    ctx.save(); ctx.translate(-40, -66 + br * 1.5); ctx.rotate(-0.12 + a * 0.22);
+    const hd = () => { ctx.beginPath(); ctx.moveTo(12, -16); ctx.quadraticCurveTo(-6, -22, -18, -8); ctx.lineTo(-36, 0); ctx.lineTo(-34, 6); ctx.lineTo(-12, 7); ctx.quadraticCurveTo(6, 12, 16, 4); ctx.closePath(); };
+    mbSkin(hd, c, t, { base: B, rx: 1.8, ry: 1.8 });
+    plate([-2, -18, 14, -16, 12, -6, -10, -6]);
+    for (const d of [0, 1]) { ctx.fillStyle = B; mbPoly([-2 + d * 9, -16, 3 + d * 9, -34, 9 + d * 9, -14]); ctx.fill(); ctx.fillStyle = c; mbPoly([0 + d * 9, -17, 3 + d * 9, -28, 7 + d * 9, -16]); ctx.fill(); }
+    ctx.save(); ctx.translate(-10, 7); ctx.rotate(0.15 + a * 0.6); ctx.fillStyle = B; mbPoly([4, -2, -24, 0, -22, 6, 6, 5]); ctx.fill(); ctx.fillStyle = "#f2ecff"; for (const x of [-20, -14, -8]) { mbPoly([x, 0, x + 1.6, -5, x + 3.2, 0]); ctx.fill(); } ctx.restore();
+    ctx.fillStyle = "#f2ecff"; for (const x of [-32, -25, -18]) { ctx.beginPath(); ctx.moveTo(x, 6); ctx.lineTo(x + 1.7, 11); ctx.lineTo(x + 3.4, 6); ctx.fill(); }
+    mbGlow(-14, -7, 14, EC, 0.9); mbEye(-14, -7, 7, 3.2, 0.3, EC, m, t);
+    ctx.restore();
+    if (m.horns || m.boss) mbHorns(-40, -86, 0.85, c);
+    if (m.boss) mbCrown(-40, -100, 1, c);
+    mbMotes(0, -56, 56, E, t, 6, 0.9);
+    return m.boss ? -118 : -96;
+  },
+  chevalier(m, c, t) { // Chevalier Spectral : armure sombre, casque à cornes et fente lumineuse, épée de brume qui s'abat
+    c = mbV(c); const E = mbG(c), B = mbBase(m, c, "#16122a"), a = mbAtk(m), br = Math.sin(t * 2.2 + m.wobble), EC = BR_EC(E);
+    const MET = m.flash > 0 ? "#ffffff" : "#4a4466", METL = "#8f88b0";
+    const cape = () => { ctx.beginPath(); ctx.moveTo(-10, -84 + br); ctx.quadraticCurveTo(30, -70, 34, -20); for (let i = 0; i < 5; i++) ctx.lineTo(34 - i * 8, (i % 2 ? -10 : 0) + Math.sin(t * 4 + i) * 3); ctx.quadraticCurveTo(10, -40, -10, -84 + br); ctx.closePath(); };
+    mbSkin(cape, c, t, { base: mix(B, "#000000", 0.3), flames: [[24, 0, 40, 12, 2]] });
+    for (const [x, d] of [[12, 1], [-8, 0]]) { ctx.fillStyle = d ? mix(MET, "#000000", 0.3) : MET; mbPoly([x - 6, -40, x + 6, -40, x + 7, -4, x + 10, 0, x - 8, 0, x - 6, -4]); ctx.fill(); ctx.fillStyle = METL; mbPoly([x - 6, -24, x + 6, -24, x + 5, -19, x - 5, -19]); ctx.fill(); }
+    mbLimb(16, -70 + br, 14, 14, 1.3, 0.4, 8, 7, mix(MET, "#000000", 0.35), null);
+    mbSkin(() => mbPoly([-18, -86 + br, 18, -86 + br, 16, -58, 10, -40, -10, -40, -16, -58]), c, t, { base: MET, rim: METL, rx: 2, ry: 2, after: () => {
+      mbCrack([0, -82 + br, 0, -46], E, 1.6); mbGlow(0, -68 + br, 10, c, 0.9); ctx.fillStyle = E; mbPoly([0, -76 + br, 5, -68 + br, 0, -60 + br, -5, -68 + br]); ctx.fill(); } });
+    for (const d of [-1, 1]) { ctx.fillStyle = MET; ctx.beginPath(); ctx.ellipse(d * 18, -84 + br, 10, 7, 0, Math.PI, Math.PI * 2); ctx.fill(); mbShard(d * 20, -88 + br, 12, 3.5, d * 0.5, MET, METL); }
+    const hy = -100 + br;
+    mbSkin(() => mbPoly([-12, hy + 14, -13, hy - 6, -6, hy - 14, 6, hy - 14, 13, hy - 6, 12, hy + 14, 0, hy + 18]), c, t, { base: MET, rim: METL, rx: 1.6, ry: 1.6 });
+    for (const d of [-1, 1]) { ctx.fillStyle = MBK; ctx.beginPath(); ctx.moveTo(d * 10, hy - 8); ctx.quadraticCurveTo(d * 24, hy - 12, d * 20, hy - 30); ctx.quadraticCurveTo(d * 16, hy - 16, d * 4, hy - 12); ctx.fill(); }
+    mbGlow(-3, hy, 14, EC, 0.9); ctx.fillStyle = EC; ctx.fillRect(-10, hy - 2, 16, m.flash > 0 ? 1.5 : 3);
+    const [hx, hy2] = mbLimb(-14, -78 + br, 14, 13, 2.4 - a * 0.6, -0.9 + a * 0.4, 8, 7, MET, METL);
+    ctx.save(); ctx.translate(hx, hy2); ctx.rotate(-1.5 + Math.sin(t * 1.5) * 0.05 - a * 1.9);
+    mbGlow(34, 0, 34, c, 0.45 + a * 0.4);
+    ctx.fillStyle = MBK; ctx.fillRect(-6, -2.5, 12, 5); ctx.fillRect(4, -9, 4, 18);
+    ctx.fillStyle = mix(c, "#ffffff", 0.55); mbPoly([8, -4.5, 58, -3, 68, 0, 58, 3, 8, 4.5]); ctx.fill();
+    ctx.fillStyle = c; mbPoly([8, -1.2, 60, -0.6, 66, 0, 60, 0.6, 8, 1.2]); ctx.fill();
+    ctx.restore();
+    if (m.boss) mbCrown(0, hy - 18, 1, c);
+    mbMotes(0, -50, 50, E, t, 6, 0.2);
+    return hy - (m.boss ? 40 : 30);
+  },
+  plantec(m, c, t) { // Plante Corrompue : deux poches lumineuses sur la tête, gueule à crocs, lianes épineuses qui fouettent
+    c = mbV(c); const E = mbG(c), B = mbBase(m, c, "#150e1e"), a = mbAtk(m), sw = Math.sin(t * 2 + m.wobble);
+    ctx.lineCap = "round"; for (let i = 0; i < 6; i++) { const d = i - 2.5; ctx.strokeStyle = B; ctx.lineWidth = 6 - Math.abs(d); ctx.beginPath(); ctx.moveTo(d * 6, -16); ctx.quadraticCurveTo(d * 14, -4, d * 18 + Math.sin(t + i) * 2, 1); ctx.stroke(); }
+    const vine = (x0, y0, dir, ph, len, w, front) => { let px = x0, py = y0; for (let i = 1; i <= 7; i++) { const k = i / 7, nx = x0 + dir * i * len * (1 + (front ? a * 0.8 : 0)) / 7 + Math.sin(t * 2.5 + ph + i * 0.6) * 5 * k, ny = y0 - Math.sin(k * Math.PI) * 18 + k * 20 + Math.cos(t * 2 + ph + i) * 3;
+      ctx.strokeStyle = front ? B : mix(B, "#000000", 0.35); ctx.lineWidth = w * (1 - k * 0.7); ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(nx, ny); ctx.stroke();
+      if (i % 2) { ctx.fillStyle = front ? E : mix(c, MBK, 0.4); mbPoly([nx - 1.5, ny, nx, ny - 5, nx + 1.5, ny]); ctx.fill(); } px = nx; py = ny; } return [px, py]; };
+    vine(18, -46, 1, 0, 40, 6, false); vine(14, -30, 1, 2, 34, 5, false);
+    const stem = () => { ctx.beginPath(); ctx.moveTo(-18, -14); ctx.bezierCurveTo(-24, -40, -14, -56 + sw * 2, 0, -60 + sw * 2); ctx.bezierCurveTo(16, -58 + sw * 2, 24, -40, 18, -14); ctx.quadraticCurveTo(0, -8, -18, -14); ctx.closePath(); };
+    mbSkin(stem, c, t, { base: B, top: -60, th: 30, after: () => mbCrack([-6, -18, -2, -34, 4, -44], mix(c, MBK, 0.2), 1.4) });
+    for (const d of [-1, 1]) { ctx.save(); ctx.translate(d * 12, -58 + sw * 2); ctx.rotate(d * 0.9 + sw * 0.1); ctx.fillStyle = B; mbPoly([0, 0, d * 6, -8, d * 20, -6, d * 26, 2, d * 12, 6]); ctx.fill(); ctx.strokeStyle = c; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(d * 24, 0); ctx.stroke(); ctx.restore(); }
+    mbFangs(-4, -34 + sw, 14, 12, m, 0.3 + a * 0.9);
+    for (const [x, y, r] of [[-14, -70, 13], [10, -74, 15]]) { const yy = y + sw * 3 + Math.sin(t * 3 + x) * 1.5, rr2 = r * (m.flash > 0 ? 0.9 : 1);
+      mbGlow(x, yy, r * 1.8, MB_RED ? "#ff3a4a" : c, 0.7); ctx.fillStyle = MBK; circ(x, yy, rr2 + 2.5); ctx.fillStyle = mix(c, MBK, 0.25); circ(x, yy, rr2); ctx.fillStyle = MB_RED ? "#ff3a4a" : c; circ(x - r * 0.15, yy - r * 0.1, rr2 * 0.72); ctx.fillStyle = mix(c, "#ffffff", 0.6); circ(x - r * 0.35, yy - r * 0.35, r * 0.25);
+      ctx.strokeStyle = MBK; ctx.lineWidth = 1.2; for (let k = 0; k < 3; k++) { const an = k * 2.1 + 0.4; ctx.beginPath(); ctx.moveTo(x + Math.cos(an) * r, yy + Math.sin(an) * r); ctx.lineTo(x + Math.cos(an) * r * 0.4, yy + Math.sin(an) * r * 0.4); ctx.stroke(); } }
+    mbEyes(-4, -50 + sw, 0.55, E, m, t, 7);
+    const [vx, vy] = vine(-16, -40, -1, 4, 42, 7, true); mbGlow(vx, vy, 8, c, 0.6);
+    if (m.boss) mbCrown(-2, -94, 1, c);
+    mbMotes(0, -50, 46, E, t, 6, 0.7);
+    return m.boss ? -110 : -92;
+  },
+  oeilm(m, c, t) { // Œil Maudit : globe à pupille fendue dans une carapace, griffes noires en orbite, rayon en attaque
+    c = mbV(c); const E = mbG(c), B = mbBase(m, c, "#160f26"), a = mbAtk(m), y0 = -66 + Math.sin(t * 2 + m.wobble) * 5, r0 = t * 0.9 + m.wobble, IC = MB_RED ? "#ff3a4a" : c;
+    const shard = (an, front) => { const rad = 46 - a * 10 + Math.sin(t * 3 + an * 2) * 2, x = Math.cos(an) * rad, y = y0 + Math.sin(an) * rad * 0.9; ctx.save(); ctx.translate(x, y); ctx.rotate(an + Math.PI / 2 + 0.6); const s = front ? 1 : 0.8; ctx.scale(s, s);
+      mbSkin(() => { ctx.beginPath(); ctx.moveTo(-5, 6); ctx.quadraticCurveTo(-8, -6, 2, -16); ctx.quadraticCurveTo(0, -4, 6, 6); ctx.closePath(); }, c, t, { base: front ? B : mix(B, "#000000", 0.4), rx: 1.2, ry: 1.2 }); ctx.restore(); };
+    const ans = []; for (let i = 0; i < 8; i++) ans.push(r0 + i * Math.PI / 4);
+    ans.filter(an => Math.sin(an + 0.4) < 0).forEach(an => shard(an, false));
+    mbGlow(0, y0, 56, IC, 0.4 + a * 0.3);
+    mbSkin(() => { ctx.beginPath(); ctx.arc(0, y0, 31, 0, Math.PI * 2); }, c, t, { base: B, after: () => { for (let i = 0; i < 6; i++) { const an = i * Math.PI / 3 + 0.3; mbCrack([Math.cos(an) * 31, y0 + Math.sin(an) * 31, Math.cos(an) * 24, y0 + Math.sin(an) * 24], mix(c, MBK, 0.2), 1.6); } } });
+    const op = m.flash > 0 ? 0.35 : ((t + m.wobble * 1.7) % 4.3) < 0.12 ? 0.12 : 1;
+    ctx.save(); ctx.beginPath(); ctx.ellipse(0, y0, 23, 23 * op, 0, 0, Math.PI * 2); ctx.clip();
+    const g = ctx.createRadialGradient(-4, y0, 2, 0, y0, 24); g.addColorStop(0, mix(IC, "#ffffff", 0.35)); g.addColorStop(0.55, IC); g.addColorStop(1, mix(IC, MBK, 0.55)); ctx.fillStyle = g; ctx.fillRect(-24, y0 - 24, 48, 48);
+    ctx.strokeStyle = mix(IC, MBK, 0.4); ctx.lineWidth = 1; for (let i = 0; i < 10; i++) { const an = i * 0.63; ctx.beginPath(); ctx.moveTo(Math.cos(an) * 8 - 4, y0 + Math.sin(an) * 8); ctx.lineTo(Math.cos(an) * 22 - 4, y0 + Math.sin(an) * 22); ctx.stroke(); }
+    const px = -5 + Math.sin(t * 0.6) * 2; ctx.fillStyle = "#07040d"; ctx.beginPath(); ctx.ellipse(px, y0, 3 + a * 3, 15, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff"; circ(px - 6, y0 - 8, 3); ctx.restore();
+    ctx.strokeStyle = MBK; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.ellipse(0, y0, 23, 23 * op, 0, 0, Math.PI * 2); ctx.stroke();
+    if (a > 0.2) { ctx.save(); ctx.globalAlpha = a * 0.7; mbGlow(-40, y0, 30, IC, 1); ctx.fillStyle = mix(IC, "#ffffff", 0.4); ctx.beginPath(); ctx.moveTo(-20, y0 - 4); ctx.lineTo(-88, y0 - 9); ctx.lineTo(-88, y0 + 9); ctx.lineTo(-20, y0 + 4); ctx.fill(); ctx.restore(); }
+    ans.filter(an => Math.sin(an + 0.4) >= 0).forEach(an => shard(an, true));
+    if (m.horns || m.boss) mbHorns(0, y0 - 30, 0.9, c);
+    if (m.boss) mbCrown(0, y0 - 46, 1.1, c);
+    mbMotes(0, y0 + 20, 50, E, t, 5, 0.4);
+    return y0 - (m.boss ? 70 : 56);
+  },
+  /* ---------- Boss (dessinés comme des boss : pas de couronne ajoutée) ---------- */
+  dragonf(m, c, t) { // Dragon Fantôme : dragon squelettique, ailes translucides, crâne à cornes, souffle spectral
+    c = mbV(c); const E = mbG(c), B = mbBase(m, c, "#150d24"), a = mbAtk(m), br = Math.sin(t * 2 + m.wobble), fl = Math.sin(t * 3 + m.wobble), EC = BR_EC(E);
+    const BONE = m.flash > 0 ? "#ffffff" : "#d4c8ee", BONED = "#6a5e8a";
+    const wing = (x, y, s, back) => { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate((back ? 0.15 : 0.45) + fl * 0.15);
+      const tips = [[-10, -70], [20, -78], [48, -60], [62, -34]];
+      ctx.globalAlpha = back ? 0.55 : 0.75; ctx.fillStyle = mix(c, MBK, 0.45); ctx.beginPath(); ctx.moveTo(0, 0); for (const [tx, ty] of tips) ctx.lineTo(tx, ty); ctx.quadraticCurveTo(40, -20, 30, 4); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 1; ctx.strokeStyle = back ? BONED : BONE; ctx.lineWidth = 3; ctx.lineCap = "round"; for (const [tx, ty] of tips) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(tx, ty); ctx.stroke(); }
+      ctx.strokeStyle = c; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-10, -70); for (const [tx, ty] of tips.slice(1)) ctx.lineTo(tx, ty); ctx.stroke(); ctx.restore(); };
+    wing(12, -76 + br * 2, 0.85, true);
+    let px = 40, py = -40; for (let i = 1; i <= 8; i++) { const nx = 40 + i * 6, ny = -40 + Math.sin(t * 2.5 - i * 0.6) * 5 + i * 3; ctx.strokeStyle = i % 2 ? B : BONED; ctx.lineWidth = 11 - i; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(nx, ny); ctx.stroke(); px = nx; py = ny; }
+    mbShard(px, py, 12, 4, 1.2, MBK, c);
+    mbLimb(24, -44, 18, 20, 1.9, -0.9, 11, 8, mix(B, "#000000", 0.35), null);
+    const body = () => { ctx.beginPath(); ctx.moveTo(-26, -70 + br); ctx.bezierCurveTo(-10, -86 + br, 34, -80, 46, -56); ctx.bezierCurveTo(50, -38, 30, -30, 10, -32); ctx.bezierCurveTo(-14, -32, -32, -46, -26, -70 + br); ctx.closePath(); };
+    mbSkin(body, c, t, { base: B, top: -86, th: 40, flames: [[4, -30, 30, 14, 1], [28, -30, 26, 12, 3]], after: () => {
+      ctx.strokeStyle = BONE; ctx.lineWidth = 2.4; for (let i = 0; i < 5; i++) { const x = -12 + i * 9; ctx.beginPath(); ctx.moveTo(x, -76 + br * (1 - i / 5)); ctx.quadraticCurveTo(x - 6, -56, x + 2, -38); ctx.stroke(); }
+      mbGlow(4, -56, 16, c, 0.8); } });
+    for (let i = 0; i < 6; i++) mbShard(-18 + i * 11, -76 + br * (1 - i / 6) + i * 1.5, 10 - i, 3.2, -0.2, BONE, c);
+    const [fx, fy, fa] = mbLimb(-16, -46 + br, 18, 20, 2.0 - a * 0.5, -1.0, 10, 8, B, E); mbClaws(fx, fy, fa, 1, BONE);
+    mbLimb(30, -40, 16, 18, 1.4, 0.5, 10, 8, B, E);
+    const nx2 = -40 - a * 10, ny2 = -100 + br * 3 - a * 4;
+    ctx.strokeStyle = B; ctx.lineWidth = 14; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-18, -68 + br); ctx.quadraticCurveTo(-36, -82, nx2 + 8, ny2 + 6); ctx.stroke();
+    ctx.strokeStyle = BONED; ctx.lineWidth = 2; for (let i = 1; i < 5; i++) { const k = i / 5, x = -18 + (nx2 + 26) * k, y = -68 + (ny2 + 74) * k - Math.sin(k * Math.PI) * 6; ctx.beginPath(); ctx.moveTo(x - 6, y - 4); ctx.lineTo(x + 6, y + 4); ctx.stroke(); }
+    ctx.save(); ctx.translate(nx2, ny2); ctx.rotate(-0.1 + a * 0.15);
+    ctx.fillStyle = BONED; mbPoly([16, -8, 2, -14, -20, -8, -34, 0, -32, 4, -10, 4, 14, 6]); ctx.fill();
+    ctx.fillStyle = BONE; mbPoly([14, -10, 0, -16, -22, -10, -34, -2, -32, 2, -10, 2, 12, 4]); ctx.fill();
+    for (const d of [0, 1]) { ctx.fillStyle = BONE; ctx.beginPath(); ctx.moveTo(4 + d * 6, -12); ctx.quadraticCurveTo(16 + d * 8, -26, 26 + d * 4, -30 + d * 6); ctx.quadraticCurveTo(14 + d * 6, -18, 10 + d * 6, -8); ctx.fill(); }
+    ctx.save(); ctx.translate(6, 4); ctx.rotate(0.1 + a * 0.55); ctx.fillStyle = BONE; mbPoly([6, -2, -34, 0, -30, 6, 4, 6]); ctx.fill(); ctx.fillStyle = "#f8f4ff"; for (let x = -30; x < 0; x += 6) { mbPoly([x, 0, x + 1.6, -5, x + 3.2, 0]); ctx.fill(); } ctx.restore();
+    ctx.fillStyle = "#f8f4ff"; for (let x = -30; x < -2; x += 6) { mbPoly([x, 2, x + 1.6, 7, x + 3.2, 2]); ctx.fill(); }
+    ctx.fillStyle = "#0a0614"; ctx.beginPath(); ctx.ellipse(-6, -6, 6, 4, 0.2, 0, Math.PI * 2); ctx.fill();
+    mbGlow(-6, -6, 14, EC, 1); mbEye(-6, -6, 5, 2.6, 0.25, EC, m, t);
+    if (a > 0.15) { ctx.globalAlpha = Math.min(1, a * 1.3); for (let i = 0; i < 3; i++) { ctx.save(); ctx.translate(-30 - i * 9, 4 + Math.sin(t * 20 + i) * 3); ctx.rotate(-Math.PI / 2); mbFlame(0, 0, 18 + i * 3, 7 + i * 2, i % 2 ? c : mix(c, "#ffffff", 0.4), t, i); ctx.restore(); } ctx.globalAlpha = 1; }
+    ctx.restore();
+    wing(16, -72 + br * 2, 0.9, false);
+    mbMotes(0, -60, 70, E, t, 8, 0.5);
+    return -140 + br * 3;
+  },
+  colosse(m, c, t) { // Sentinelle Runique (ex-« Colosse Ancestral ») : géant de pierre massif, sceau runique au torse, poing qui s'abat
+    c = mbV(c); const E = mbG(c), B = mbBase(m, c, "#1a1c2a"), a = mbAtk(m), br = Math.sin(t * 1.6 + m.wobble), pu = 0.6 + 0.4 * Math.sin(t * 3), EC = BR_EC(E);
+    const rune = (x, y) => { ctx.save(); ctx.translate(x, y); ctx.strokeStyle = EC; ctx.lineWidth = 1.6; ctx.globalAlpha = pu; ctx.beginPath(); ctx.moveTo(-4, -5); ctx.lineTo(0, 5); ctx.lineTo(4, -5); ctx.moveTo(-5, 0); ctx.lineTo(5, 0); ctx.stroke(); ctx.globalAlpha = 1; ctx.restore(); };
+    const block = (pts, dark, after) => mbSkin(() => mbPoly(pts), c, t, { base: dark ? mix(B, "#000000", 0.35) : B, rx: 2.4, ry: 2.4, after });
+    block([30, -112 + br, 54, -104 + br, 60, -64, 52, -40, 36, -44, 34, -80], true);
+    block([36, -44, 60, -44, 64, -20, 54, -12, 34, -16], true);
+    block([8, -44, 32, -44, 36, 0, 6, 0], true);
+    block([-30, -44, -6, -44, -4, 0, -34, 0], false, () => rune(-18, -24));
+    block([-44, -118 + br, 40, -120 + br, 46, -84, 30, -44, -32, -44, -48, -84], false, () => {
+      mbGlow(-2, -84 + br, 30, c, 0.5 + 0.3 * pu); ctx.strokeStyle = EC; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(-2, -84 + br, 15, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(-2, -84 + br, 9, t, t + Math.PI * 1.5); ctx.stroke(); ctx.fillStyle = EC; circ(-2, -84 + br, 3.5);
+      mbCrack([-36, -110 + br, -26, -100 + br, -30, -90 + br], EC, 1.6); mbCrack([26, -112 + br, 30, -98 + br, 22, -92 + br], EC, 1.6); rune(-30, -62); rune(24, -62); });
+    for (const d of [1, -1]) block([d * 34, -128 + br, d * 58, -120 + br, d * 60, -104 + br, d * 30, -106 + br], d > 0);
+    block([-14, -134 + br, 12, -136 + br, 16, -116 + br, -18, -116 + br], false, () => { mbGlow(-2, -126 + br, 12, EC, 0.9); ctx.fillStyle = EC; ctx.fillRect(-12, -128 + br, 20, m.flash > 0 ? 2 : 4); });
+    mbShard(-8, -134 + br, 14, 4, -0.3, mix(c, MBK, 0.4), E); mbShard(6, -136 + br, 18, 5, 0.1, mix(c, MBK, 0.4), E);
+    ctx.save(); ctx.translate(-44, -112 + br); ctx.rotate(a * 1.1);
+    block([0, -6, -16, 0, -22, 38, -10, 56, 6, 40], false, () => rune(-10, 20));
+    block([-26, 54, 2, 52, 6, 76, -10, 84, -30, 78], false, () => mbCrack([-20, 62, -12, 70, -4, 64], EC, 1.4));
+    ctx.restore();
+    mbMotes(0, -40, 70, E, t, 6, 0.3);
+    return -150 + br;
+  },
+  seigneur(m, c, t) { // Monarque Voilé (ex-« Seigneur des Brumes ») : grand mage-roi, cape en lambeaux, couronne à cornes et cristal, orbes de brume
+    c = mbV(c); const E = mbG(c), B = mbBase(m, c, "#130b22"), a = mbAtk(m), y0 = -6 + Math.sin(t * 1.8 + m.wobble) * 4, wv = t * 3 + m.wobble, EC = BR_EC(E), FACE = m.flash > 0 ? "#ffffff" : "#b8b0d0";
+    mbGlow(0, y0 - 80, 80, c, 0.3);
+    const cape = () => { ctx.beginPath(); ctx.moveTo(-20, y0 - 118); ctx.bezierCurveTo(-56, y0 - 100, -60, y0 - 40, -52, y0); for (let i = 0; i < 9; i++) ctx.lineTo(-52 + (i + 0.5) * 11.5, y0 + (i % 2 ? -12 : 4) + Math.sin(wv + i) * 3); ctx.lineTo(52, y0); ctx.bezierCurveTo(60, y0 - 40, 56, y0 - 100, 20, y0 - 118); ctx.closePath(); };
+    mbSkin(cape, c, t, { base: mix(B, "#000000", 0.25), top: y0 - 120, th: 60, flames: [[-36, y0 + 4, 50, 14, 1], [-6, y0 + 4, 64, 15, 3], [28, y0 + 4, 52, 14, 5]] });
+    const orb = (x, y, r) => { mbGlow(x, y, r * 2.6, c, 0.9); ctx.fillStyle = mix(c, MBK, 0.3); circ(x, y, r); ctx.fillStyle = c; circ(x - r * 0.15, y - r * 0.15, r * 0.7); ctx.fillStyle = "#ffffff"; circ(x - r * 0.35, y - r * 0.35, r * 0.22); ctx.strokeStyle = E; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, r * 1.5, t * 3, t * 3 + 2); ctx.stroke(); };
+    const [bx, by] = mbLimb(18, y0 - 100, 18, 18, 0.3 + Math.sin(wv * 0.5) * 0.1, -1.6, 8, 7, mix(B, "#000000", 0.2), E); mbClaws(bx, by, -1.4, 0.8, FACE); orb(bx + 4, by - 12 + Math.sin(t * 2) * 2, 8);
+    mbSkin(() => mbPoly([-20, y0 - 110, 20, y0 - 110, 26, y0 - 6, 0, y0 + 2, -26, y0 - 6]), c, t, { base: B, after: () => { ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, y0 - 100); ctx.lineTo(0, y0 - 4); ctx.stroke();
+      for (let i = 0; i < 4; i++) { mbGlow(0, y0 - 88 + i * 20, 6, c, 0.8); ctx.fillStyle = E; mbPoly([0, y0 - 92 + i * 20, 3, y0 - 88 + i * 20, 0, y0 - 84 + i * 20, -3, y0 - 88 + i * 20]); ctx.fill(); } } });
+    for (const d of [-1, 1]) { ctx.fillStyle = MBK; mbPoly([d * 8, y0 - 110, d * 34, y0 - 132, d * 26, y0 - 112, d * 20, y0 - 104]); ctx.fill(); ctx.strokeStyle = c; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(d * 10, y0 - 112); ctx.lineTo(d * 32, y0 - 130); ctx.stroke(); }
+    const fy = y0 - 122;
+    ctx.fillStyle = mix(FACE, "#000000", 0.4); ctx.beginPath(); ctx.ellipse(1, fy + 1, 10, 14, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = FACE; ctx.beginPath(); ctx.ellipse(0, fy, 10, 14, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#0a0614"; ctx.beginPath(); ctx.ellipse(-4, fy - 2, 3.6, 2.6, 0.3, 0, Math.PI * 2); ctx.ellipse(4, fy - 2, 3.6, 2.6, -0.3, 0, Math.PI * 2); ctx.fill();
+    mbGlow(-4, fy - 2, 8, EC, 1); mbGlow(4, fy - 2, 8, EC, 1); ctx.fillStyle = EC; circ(-4, fy - 2, 1.6); circ(4, fy - 2, 1.6);
+    ctx.strokeStyle = "#0a0614"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-4, fy + 8); ctx.lineTo(4, fy + 8); for (let x = -3; x <= 3; x += 2) { ctx.moveTo(x, fy + 6); ctx.lineTo(x, fy + 10); } ctx.stroke();
+    for (const d of [-1, 1]) { ctx.fillStyle = MBK; ctx.beginPath(); ctx.moveTo(d * 6, fy - 10); ctx.quadraticCurveTo(d * 22, fy - 18, d * 18, fy - 38); ctx.quadraticCurveTo(d * 14, fy - 22, d * 2, fy - 12); ctx.fill(); }
+    ctx.fillStyle = MBK; mbPoly([-11, fy - 8, -8, fy - 20, -3, fy - 14, 0, fy - 26, 3, fy - 14, 8, fy - 20, 11, fy - 8]); ctx.fill();
+    mbGlow(0, fy - 22, 12, E, 0.9); mbShard(0, fy - 14, 16, 4, 0, mix(E, "#ffffff", 0.3), "#ffffff");
+    const [fx2, fy2] = mbLimb(-18, y0 - 100, 18, 18, Math.PI - 0.3 - a * 0.3, 1.6 - a * 1.2, 8, 7, B, E); mbClaws(fx2, fy2, Math.PI + 1.4, 0.8, FACE); orb(fx2 - 4 - a * 26, fy2 - 12 + Math.sin(t * 2 + 1) * 2, 8 + a * 4);
+    mbMotes(0, y0 - 50, 70, E, t, 8, 0.2);
+    return fy - 40;
+  },
+  arbrem(m, c, t) { // Arbre Maudit : tronc tordu à visage, cœur de cristal qui bat, branche-griffe qui frappe
+    c = mbV(c); const E = mbG(c), B = mbBase(m, c, "#1a1020"), a = mbAtk(m), sw = Math.sin(t * 1.5 + m.wobble), pu = 0.6 + 0.4 * Math.sin(t * 2.5), HC = MB_RED ? "#ff3a4a" : c;
+    const branch = (x, y, ang, len, w, depth, ph, dark) => { const ex = x + Math.cos(ang) * len, ey = y + Math.sin(ang) * len; ctx.lineCap = "round"; if (!dark) { ctx.strokeStyle = E; ctx.globalAlpha = 0.7; ctx.lineWidth = w + 2.4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ex, ey); ctx.stroke(); ctx.globalAlpha = 1; } ctx.strokeStyle = dark ? mix(B, "#000000", 0.35) : B; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ex, ey); ctx.stroke();
+      if (depth > 0) { const s = Math.sin(t * 1.5 + ph) * 0.08; branch(ex, ey, ang - 0.45 + s, len * 0.68, w * 0.62, depth - 1, ph + 1, dark); branch(ex, ey, ang + 0.4 + s, len * 0.62, w * 0.6, depth - 1, ph + 2, dark); }
+      else { ctx.fillStyle = dark ? mix(c, MBK, 0.5) : c; mbPoly([ex - 1.5, ey, ex + Math.cos(ang) * 6, ey + Math.sin(ang) * 6, ex + 1.5, ey]); ctx.fill(); } };
+    branch(8, -112, -1.25 + sw * 0.05, 22, 9, 3, 0, true); branch(22, -104, -0.55 + sw * 0.05, 24, 8, 3, 2, true);
+    mbLimb(26, -96, 28, 26, -0.2 + Math.sin(t * 1.3) * 0.1, 1.2, 11, 7, mix(B, "#000000", 0.3), null);
+    for (let i = 0; i < 7; i++) { const d = i - 3; ctx.strokeStyle = i % 2 ? B : mix(B, "#000000", 0.3); ctx.lineWidth = 9 - Math.abs(d); ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(d * 6, -24); ctx.quadraticCurveTo(d * 16, -6, d * 22 + Math.sin(t + i) * 2, 1); ctx.stroke(); }
+    const trunk = () => { ctx.beginPath(); ctx.moveTo(-30, -6); ctx.bezierCurveTo(-36, -50, -22 + sw * 2, -90, -30 + sw * 3, -128); ctx.lineTo(-10 + sw * 3, -118); ctx.lineTo(2 + sw * 3, -138); ctx.lineTo(12 + sw * 2, -116); ctx.lineTo(34 + sw * 3, -124); ctx.bezierCurveTo(22, -90, 36, -50, 30, -6); ctx.quadraticCurveTo(0, 2, -30, -6); ctx.closePath(); };
+    mbSkin(trunk, c, t, { base: B, top: -130, th: 50, after: () => {
+      ctx.strokeStyle = mix(B, "#000000", 0.5); ctx.lineWidth = 2; for (const x of [-20, -6, 14, 24]) { ctx.beginPath(); ctx.moveTo(x, -10); ctx.quadraticCurveTo(x + 6, -50, x - 2, -100); ctx.stroke(); }
+      mbGlow(0, -66, 34 * pu + 10, HC, 0.9); ctx.fillStyle = MBK; ctx.beginPath(); ctx.ellipse(0, -66, 15, 20, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = HC; mbPoly([0, -84, 10, -66, 0, -48, -10, -66]); ctx.fill(); ctx.fillStyle = mix(HC, "#ffffff", 0.5); mbPoly([0, -84, -10, -66, -2, -68]); ctx.fill();
+      mbCrack([0, -84, -8, -96, -4, -110], HC, 1.6); mbCrack([10, -66, 22, -74, 26, -90], HC, 1.4); mbCrack([0, -48, -10, -34, -18, -20], HC, 1.4); } });
+    ctx.fillStyle = "#07040d"; ctx.beginPath(); ctx.ellipse(-10, -104 + sw * 2, 7, 4.5, 0.3, 0, Math.PI * 2); ctx.ellipse(10, -106 + sw * 2, 7, 4.5, -0.3, 0, Math.PI * 2); ctx.fill();
+    mbEyes(0, -105 + sw * 2, 0.7, E, m, t, 10);
+    mbFangs(0, -92 + sw * 2, 12, 8, m, 0.2 + a * 0.8);
+    branch(-14, -118, -2.0 + sw * 0.05, 22, 10, 3, 4, false);
+    const [hx, hy, ha] = mbLimb(-26, -96, 30, 30, Math.PI - 0.6 + Math.sin(t * 1.5) * 0.1 - a * 0.3, 0.9 - a * 0.8, 12, 8, B, E); mbClaws(hx, hy, ha, 1.6, E);
+    mbMotes(0, -60, 70, E, t, 7, 0.6);
+    return -150;
+  }
+});
+
 function drawMonster(t) {
   if (!pack.length) return;
   const tg = mon, many = pack.length >= 3;
@@ -5812,13 +6218,14 @@ function unequip(slot) {
 function sell(id) {
   const i = S.inv.findIndex(x => x.id === id); if (i < 0) return;
   if (S.inv[i].lock) { toast("🔒 Cet objet a un cadenas : retire-le pour pouvoir le vendre"); return; }
-  S.gold += sellPrice(S.inv[i]); S.inv.splice(i, 1);
+  const it = S.inv[i]; let ng = 0; if (Array.isArray(it.gems)) for (const g of it.gems) if (g) { S.gems[g] = (S.gems[g] || 0) + 1; ng++; } // v78.3 : les gemmes serties reviennent (comme « retirer »)
+  S.gold += sellPrice(it); S.inv.splice(i, 1); if (ng) toast(ng + " gemme" + (ng > 1 ? "s" : "") + " récupérée" + (ng > 1 ? "s" : ""));
   sfx("coin"); refreshBag(); refreshTop(); save();
 }
 function sellWorse() {
   let total = 0, n = 0;
-  S.inv = S.inv.filter(it => { const cur = S.equip[it.slot]; if (cur && it.val <= cur.val && !it.lock) { total += sellPrice(it); n++; return false; } return true; });
-  if (!n) { toast("Rien à vendre : tes autres objets sont meilleurs que ceux équipés, ou ont un 🔒"); return; }
+  S.inv = S.inv.filter(it => { const cur = S.equip[it.slot]; if (cur && it.val <= cur.val && fuseOk(it)) { total += sellPrice(it); n++; return false; } return true; });
+  if (!n) { toast("Rien à vendre : tes autres objets sont meilleurs que ceux équipés, ou ont un 🔒, des gemmes ou une amélioration"); return; }
   S.gold += total; sfx("coin"); toast(n + " objet(s) vendu(s) : +" + fmt(total) + " " + COIN);
   refreshBag(); refreshTop(); save();
 }
@@ -5936,8 +6343,8 @@ const AFK_ON = 0.3;
 function afkFill() { return Math.min(1, (+S.afk || 0) / offMax()); }
 function afkAddOffline() { // au retour dans le jeu : le temps d'absence remplit le coffre
   if (!isFinite(S.afk) || S.afk < 0) S.afk = 0;
-  const secs = Math.min(offMax(), (Date.now() - (S.lastSeen || Date.now())) / 1000);
-  S.lastSeen = Date.now(); if (!(secs >= 60)) return;
+  const secs = Math.min(offMax(), (gNow() - (S.lastSeen || gNow())) / 1000);
+  S.lastSeen = gNow(); if (!(secs >= 60)) return;
   const before = S.afk; S.afk = Math.min(offMax(), before + secs);
   const add = S.afk - before;
   if (add >= 60) { const h = Math.floor(add / 3600), m = Math.floor(add % 3600 / 60); setTimeout(() => toast("🎁 Ton coffre AFK s'est rempli pendant ton absence (+" + (h ? h + " h " : "") + m + " min) — ouvre-le sur l'accueil !"), 900); }
@@ -6147,7 +6554,7 @@ $("vibBtn").onclick = () => { S.vib = !S.vib; $("vibBtn").textContent = S.vib ? 
 $("tipsBtn").onclick = () => { S.tipsOff = !S.tipsOff; $("tipsBtn").textContent = S.tipsOff ? "Coupés" : "Activés"; save(); };
 $("resetBtn").onclick = () => modal("Tout effacer ?", "Ta progression, ton or et ton équipement seront perdus pour de bon.", [
   { t: "Annuler", alt: true },
-  { t: "Effacer", f: () => { S = newState(); S.rr39 = S.fz38 = true; S.modeMig73 = S.lockMig = 1; save(); hero.hp = P.maxHp(); skill = 0; spawnMonster(); refreshAll(); toast("Nouvelle partie !"); } }
+  { t: "Effacer", f: () => { save(); backupRaw(localStorage.getItem(SAVE_KEY) || "", true); S = newState(); S.rr39 = S.fz38 = true; S.modeMig73 = S.lockMig = 1; save(); hero.hp = P.maxHp(); skill = 0; spawnMonster(); refreshAll(); toast("Nouvelle partie !"); } }
 ]);
 document.addEventListener("visibilitychange", () => { if (document.hidden) { save(); stopMusic(); } else { afkAddOffline(); refreshAll(); } });
 window.addEventListener("pagehide", save);
@@ -6225,6 +6632,7 @@ function withLook(look, cls, fn) {
 function heroSprites(look, cls) {
   const key = "h|" + JSON.stringify(look || {}) + "|" + cls;
   if (arSprites[key]) return arSprites[key];
+  const ks = Object.keys(arSprites).filter(k => k[0] === "h"); if (ks.length > 24) for (const k of ks.slice(0, 12)) delete arSprites[k]; // v78.3 : cache des chasseurs borné
   const fr = withLook(look, cls, () => [0, 1, 2, 3].map(i => { const V = heroVariant(), out = mkOff(HOFF); if (!V) return out;
     withCtx(out.getContext("2d"), () => { ctx.setTransform(out._pr, 0, 0, out._pr, 0, 0); heroBlit(ctx, V, HOFF / 2 - 10, HOFF - 15, 0.13 + i * 0.143, { h: 92, walk: i > 0 }); });
     return out; }));
@@ -6389,7 +6797,7 @@ const PEER_OPT = { debug: 0, pingInterval: 4000, config: { iceServers: [
 const mkPeer = id => id ? new Peer(id, PEER_OPT) : new Peer(PEER_OPT);
 function loadPeer() {
   if (window.Peer) return Promise.resolve();
-  const urls = ["https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js", "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"];
+  const urls = ["peerjs.min.js", "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js", "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"]; // v78.3 : copie à côté du jeu d'abord (licence MIT, vendor/), les sites externes seulement en secours
   return urls.reduce((pr, u) => pr.catch(() => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = u; s.onload = () => window.Peer ? ok() : ko(); s.onerror = ko; document.head.appendChild(s); })), Promise.reject());
 }
 // Envoi sûr : si la liaison n'est pas encore prête, le message attend au lieu d'être perdu
@@ -6409,23 +6817,37 @@ function arHost() {
     peer.on("error", e => { if (e && e.type === "unavailable-id") { peer.destroy(); arHost(); } else arMenuMsg("Connexion impossible (" + (e && e.type || "réseau") + "). Vérifie ta connexion internet.", true); });
     peer.on("connection", c => {
       c.on("data", m => { try { arHostData(c, m); } catch (e) { console.error(e); try { arLobby(); } catch (x) {} } });
-      c.on("close", () => { arNet.conns = arNet.conns.filter(x => x !== c); if (arena) { arena.players = arena.players.filter(p => p.id !== c._pid); if (arena.phase === "lobby") arLobby(); else toast((c._pname || "Un joueur") + " a quitté la partie", true); } });
+      c.on("close", () => { arNet.conns = arNet.conns.filter(x => x !== c); if (arena) { arena.players = arena.players.filter(p => p.id !== c._pid); if (arena.phase === "lobby") arLobby(); else toast(esc(c._pname || "Un joueur") + " a quitté la partie", true); } });
     });
   }).catch(() => arMenuMsg("Impossible de charger le mode en ligne. Il faut une connexion internet.", true));
 }
+// v78.3 sécurité : ce qu'envoie un autre joueur est nettoyé (pas de HTML, nombres bornés, apparence limitée)
+const arS = (v, n) => String(v == null ? "" : v).replace(/[<>"`\\]/g, "").slice(0, n);
+function arCleanLook(l) {
+  const o = {}; if (!l || typeof l !== "object") return o; let k = 0;
+  for (const key in l) { if (!/^[a-zA-Z]{1,12}$/.test(key) || ++k > 16) continue; const v = l[key];
+    if (typeof v === "number" && isFinite(v)) o[key] = Math.max(-1, Math.min(999, Math.floor(v))); else if (typeof v === "boolean") o[key] = v; else if (typeof v === "string") o[key] = arS(v, 16); }
+  return o;
+}
+function arCleanSt(st) {
+  if (!st || typeof st !== "object") return null; const n = (v, a, b) => { v = +v; return isFinite(v) ? Math.max(a, Math.min(b, v)) : null; };
+  const o = { atk: n(st.atk, 1, 1e300), hp: n(st.hp, 1, 1e300), rate: n(st.rate, 2.4, 9), crit: n(st.crit, 0, 0.75), cm: n(st.cm, 1, 1e3), lvl: Math.floor(n(st.lvl, 1, 1e6) || 1), hard: st.hard ? 1 : 0, cls: Object.prototype.hasOwnProperty.call(AR_CLS, st.cls) ? st.cls : "spectre",
+    pets: (Array.isArray(st.pets) ? st.pets : []).filter(x => Array.isArray(x) && typeof x[0] === "string" && Object.prototype.hasOwnProperty.call(PETS, x[0]) && isFinite(+x[1])).slice(0, 6).map(x => [x[0], Math.max(0, Math.min(1e300, +x[1]))]) };
+  return o.atk && o.hp && o.rate !== null && o.crit !== null && o.cm !== null ? o : null;
+}
 function arHostData(c, m) {
-  if (!arena || !m) return;
+  if (!arena || !m || typeof m !== "object") return;
   if (m.t === "hello") {
     if (c._pid != null) { arSend(c, { t: "you", id: c._pid }); arLobby(); return; } // demande répétée : on renvoie juste les infos
-    if (m.v && m.v !== GAME_VER) { arSend(c, { t: "refuse", why: "Vous n'avez pas la même version (toi v" + m.v + ", l'hôte v" + GAME_VER + "). Mettez-vous tous les deux à jour (⚙️ Options), puis réessayez." }); return; }
+    if (m.v && m.v !== GAME_VER) { arSend(c, { t: "refuse", why: "Vous n'avez pas la même version (toi v" + arS(m.v, 8) + ", l'hôte v" + GAME_VER + "). Mettez-vous tous les deux à jour (⚙️ Options), puis réessayez." }); return; }
     if (arena.phase !== "lobby") { arSend(c, { t: "refuse", why: "La partie a déjà commencé." }); return; }
     if (arena.players.length >= AR_MAX) { arSend(c, { t: "refuse", why: "La partie est pleine (4 joueurs max)." }); return; }
-    const st = m.st && isFinite(m.st.atk) && isFinite(m.st.hp) ? m.st : null; if (!st) { arSend(c, { t: "refuse", why: "Mets ton jeu à jour pour rejoindre." }); return; }
-    c._pid = arNet.ids++; c._pname = String(m.name || "Chasseur").slice(0, 14); arNet.conns.push(c);
-    arena.players.push(arNewPlayer(c._pid, c._pname, m.look || {}, st)); arSend(c, { t: "you", id: c._pid }); arLobby(); sfx("buy");
+    const st = arCleanSt(m.st); if (!st) { arSend(c, { t: "refuse", why: "Mets ton jeu à jour pour rejoindre." }); return; }
+    c._pid = arNet.ids++; c._pname = arS(m.name, 14) || "Chasseur"; arNet.conns.push(c);
+    arena.players.push(arNewPlayer(c._pid, c._pname, arCleanLook(m.look), st)); arSend(c, { t: "you", id: c._pid }); arLobby(); sfx("buy");
   } else if (m.t === "in") {
     const p = arena.players.find(p => p.id === c._pid); if (!p || !p.alive) return;
-    p.x = Math.max(12, Math.min(AW - 12, +m.x || p.x)); p.y = Math.max(20, Math.min(AH - 8, +m.y || p.y)); p.mv = m.mv ? 1 : 0; if (m.f) p.face = m.f;
+    p.x = Math.max(12, Math.min(AW - 12, +m.x || p.x)); p.y = Math.max(20, Math.min(AH - 8, +m.y || p.y)); p.mv = m.mv ? 1 : 0; if (m.f) p.face = m.f < 0 ? -1 : 1;
   } else if (m.t === "sk") arSpecial(arena, arena.players.find(p => p.id === c._pid));
 }
 let arJoinTry = 0;
@@ -6458,10 +6880,11 @@ function arJoin(code, retry) {
   }).catch(() => arMenuMsg("Impossible de charger le mode en ligne. Il faut une connexion internet.", true));
 }
 function arClientData(m) {
+  if (!m || typeof m !== "object") return;
   if (m.t === "refuse") { arMenuMsg(m.why, true); arLeave(true); return; }
   if (m.t === "you") { arNet.me = m.id; return; }
   if (m.t === "lobby") { arNet.lobby = m; arLobbyView(m); return; }
-  if (m.t === "start") { arena = arNewArena(false); arena.N = m.N; arena.diff = m.d || 1; arena.me = arNet.me; arOpenField(); return; }
+  if (m.t === "start") { arena = arNewArena(false); arena.N = AR_WAVES.includes(+m.N) ? +m.N : 10; arena.diff = m.d || 1; arena.me = arNet.me; arOpenField(); return; }
   if (!arena) return;
   if (m.t === "s") arApplySnap(m);
   else if (m.t === "end") { if (arena.endShown) return; arena.endShown = true; arena.phase = "over"; arena.win = m.win; arena.cleared = m.cleared; arShowEnd(); }
@@ -6535,7 +6958,8 @@ function arApplySnap(m) {
   for (const r of m.p) {
     const [id, x, y, hp, maxhp, alive, face, kills, spd, mv, name, look, cls, charge, pids] = r; seen[id] = 1;
     let p = V.p[id]; if (!p) p = V.p[id] = { id, x, y };
-    Object.assign(p, { hp, maxhp, alive: !!alive, kills, spd, name, look, cls, charge, pids: pids || [] });
+    if (p._lk !== look) { p._lk = look; p.lookC = arCleanLook(look); } // l'apparence vient de l'hôte : nettoyée (et une seule fois)
+    Object.assign(p, { hp, maxhp, alive: !!alive, kills, spd, name: arS(name, 14), look: p.lookC, cls: Object.prototype.hasOwnProperty.call(AR_CLS, cls) ? cls : "spectre", charge, pids: Array.isArray(pids) ? pids.slice(0, 6) : [] });
     if (id !== A.me) Object.assign(p, { face, mv }); else if (!p.init || !alive || (alive && !p.wasAlive)) { p.x = x; p.y = y; p.init = true; }
     p.wasAlive = p.alive;
   }
@@ -6681,7 +7105,7 @@ function arShowEnd() {
   clanWeek("a", W);
   const R = arRewards(W, Math.max(1, P.length), A.diff), rew = R.html;
   $("arEnd").innerHTML = '<div class="arPickBox"><b style="font-size:20px">' + (A.win ? "🏆 Victoire !" : "💀 Fin de la partie") + "</b><br>Vagues réussies : <b>" + W + "</b>" + (A.N ? " / " + A.N : "") + ' · <span style="color:' + D.col + '">' + D.ic + " " + D.name + "</span><br><small style='color:#9a98ad'>Récompenses ×" + fmtDec(R.k) + (P.length > 1 ? " (bonus à " + P.length + " joueurs)" : "") + " · record " + D.name + " : " + arBestD()[A.diff] + "</small>" +
-    '<div class="arRes">' + P.map(p => "<span>" + (p.name || "") + " : " + (p.kills || 0) + " monstres</span>").join("") + '</div><div class="arRew">' + rew + "</div>" +
+    '<div class="arRes">' + P.map(p => "<span>" + esc(p.name) + " : " + fmt(+p.kills || 0) + " monstres</span>").join("") + '</div><div class="arRew">' + rew + "</div>" +
     '<div class="arBtns">' + (A.host && (!arNet || !arNet.conns || !arNet.conns.length) ? '<button id="arAgain">Rejouer</button>' : "") + '<button id="arQuit2">Quitter</button></div></div>';
   if ($("arAgain")) $("arAgain").onclick = () => { const N = A.N; arLeave(true); arSolo(N); };
   $("arQuit2").onclick = () => arLeave();
@@ -6740,8 +7164,8 @@ function arLobby() {
   arBroadcast(lob); arLobbyView(lob, true);
 }
 function arLobbyView(m, isHost) {
-  $("arMenuBody").innerHTML = '<div class="arCode">Code de la partie<b>' + m.code + "</b><small>Donne ce code à tes potes : ils tapent « Rejoindre » dans l'Arène.</small></div>" +
-    '<div class="cuLbl">Chasseurs (' + m.players.length + " / " + AR_MAX + ')</div><div class="arLob">' + m.players.map((p, i) => "<span>" + (i ? "👤 " : "👑 ") + p.name + ' <small style="color:#9a98ad">niv. ' + (p.lvl || "?") + "</small></span>").join("") + "</div>" +
+  $("arMenuBody").innerHTML = '<div class="arCode">Code de la partie<b>' + esc(m.code) + "</b><small>Donne ce code à tes potes : ils tapent « Rejoindre » dans l'Arène.</small></div>" +
+    '<div class="cuLbl">Chasseurs (' + m.players.length + " / " + AR_MAX + ')</div><div class="arLob">' + m.players.map((p, i) => "<span>" + (i ? "👤 " : "👑 ") + esc(p.name) + ' <small style="color:#9a98ad">niv. ' + (isFinite(p.lvl) ? fmt(+p.lvl) : "?") + "</small></span>").join("") + "</div>" +
     (isHost ? '<div class="cuRow"><div class="cuLbl">Difficulté</div>' + arDiffHtml() + '</div><div class="cuRow"><div class="cuLbl">Nombre de vagues</div>' + arWavesHtml() + '</div><button class="arBig" id="arGo">▶ Lancer la partie</button>' : '<div class="hint" style="text-align:center">Difficulté : <b style="color:' + (AR_DIFF[m.d] || AR_DIFF[1]).col + '">' + (AR_DIFF[m.d] || AR_DIFF[1]).name + "</b> · Vagues : <b>" + (m.N ? m.N : "illimité") + "</b><br>On attend que l'hôte lance la partie…</div>") +
     '<button class="arBig alt" id="arQuitL">Quitter</button>';
   if (isHost) { arBindWaves(arLobby); arBindDiff(arLobby); $("arGo").onclick = arStartGame; }
@@ -6831,7 +7255,7 @@ const clanPct = l => 2 * Math.min(l, 20) + Math.max(0, l - 20), clanXpPct = l =>
 function clanB(st) { if (!S.clan) return 0; const l = clanLvl(); return st === "atk" || st === "hp" || st === "gold" ? clanPct(l) : st === "xp" ? clanXpPct(l) : 0; }
 function clanChief() { const c = S.clan.info.chief, m = S.clan.roster[c]; if (m && !m.left && !m.kick) return c; const ms = clanMembers().sort((a, b) => (b[1].c || 0) - (a[1].c || 0)); return ms.length ? ms[0][0] : c; }
 // ---- semaine de clan (remise à zéro chaque lundi) ----
-const weekKey = () => Math.floor((Date.now() / 864e5 + 3) / 7);
+const weekKey = () => Math.floor((gNow() / 864e5 + 3) / 7);
 function wk() { if (!S.wkd || S.wkd.k !== weekKey()) S.wkd = { k: weekKey(), b: 0, m: 0, a: 0, e: 0, p: 0, cbd: 0 }; return S.wkd; }
 function clanWeek(f, n) { if (S.clan) wk()[f] = (wk()[f] || 0) + n; }
 function clanWeekSum(f) { if (!S.clan) return 0; clanSelf(); const k = weekKey(); return clanMembers().reduce((a, [, m]) => a + (m.w && m.w.k === k ? m.w[f] || 0 : 0), 0); }
@@ -6839,10 +7263,33 @@ const clanMe = () => ({ n: (S.pseudo || "Chasseur").slice(0, 14), lv: S.hlv || 1
 function clanSelf() { if (S.clan) S.clan.roster[acctCode()] = Object.assign({}, S.clan.roster[acctCode()] || {}, clanMe(), { left: false }); }
 const clanPack = () => ({ code: S.clan.code, info: S.clan.info, roster: S.clan.roster, chat: S.clan.chat || [] });
 function clanAddPts(n) { if (!S.clan) return; S.clanC = (S.clanC || 0) + n; S.ecuF = (S.ecuF || 0) + n / 8; if (S.ecuF >= 1) { const k = Math.floor(S.ecuF); S.ecus = (S.ecus || 0) + k; S.ecuF -= k; } }
+// v78.3 sécurité : tout ce qui vient d'un autre joueur est nettoyé (textes sans HTML, nombres finis, dates pas dans le futur)
+const clS = (v, n) => String(v == null ? "" : v).replace(/[<>"`\\]/g, "").slice(0, n);
+const clN = (v, mx) => { v = +v; return isFinite(v) && v > 0 ? Math.min(v, mx) : 0; };
+const clT = v => Math.min(clN(v, 9e15), Date.now() + 3e5);
+const clId = v => typeof v === "string" && /^[A-Z2-9]{6}$/.test(v);
+function clanCleanInfo(i) {
+  if (!i || typeof i !== "object") return null;
+  return { name: clS(i.name, 24) || "Clan", tag: clS(i.tag, 5), emb: CLAN_EMB.includes(i.emb) ? i.emb : CLAN_EMB[0], col: Number.isInteger(+i.col) && CLAN_COL[+i.col] ? +i.col : 0, chief: clId(i.chief) ? i.chief : "", t: clT(i.t) };
+}
+function clanCleanMem(m) {
+  if (!m || typeof m !== "object") return null;
+  const w = m.w && typeof m.w === "object" ? m.w : {}, o = { n: clS(m.n, 14) || "Chasseur", lv: Math.floor(clN(m.lv, 1e6)) || 1, b: Math.floor(clN(m.b, 1e6)) || 1, c: Math.floor(clN(m.c, 1e12)), r: typeof m.r === "string" && Object.prototype.hasOwnProperty.call(RACES, m.r) ? m.r : "humain", t: clT(m.t) };
+  o.w = { k: Math.floor(clN(w.k, 1e9)) }; for (const f of ["b", "m", "a", "e", "p", "cbd"]) o.w[f] = clN(w[f], 1e12);
+  if (m.left) o.left = true; if (m.kick) o.kick = true; return o;
+}
+function clanCleanMsg(m) {
+  if (!m || typeof m !== "object" || typeof m.id !== "string" || !/^[A-Za-z0-9]{6,20}$/.test(m.id)) return null;
+  const t = clS(m.m, 120).trim(); return t ? { id: m.id, n: clS(m.n, 14) || "Chasseur", m: t, t: clT(m.t) } : null;
+}
+function clanCleanRoster(r) { const o = {}; if (!r || typeof r !== "object") return o; let k = 0; for (const id in r) { if (!clId(id) || ++k > 200) continue; const m = clanCleanMem(r[id]); if (m) o[id] = m; } return o; }
+const clanCleanChat = c => (Array.isArray(c) ? c.slice(-60) : []).map(clanCleanMsg).filter(Boolean);
+function clanCleanState(st) { if (!st || typeof st !== "object" || typeof st.code !== "string") return null; return { code: st.code, info: clanCleanInfo(st.info), roster: clanCleanRoster(st.roster), chat: clanCleanChat(st.chat), online: st.online && typeof st.online === "object" ? Object.fromEntries(Object.keys(st.online).filter(clId).slice(0, 200).map(k => [k, 1])) : null }; }
 // fusionne l'état reçu d'un autre membre (le plus récent gagne)
 function clanOnState(st) {
+  st = clanCleanState(st);
   if (!S.clan || !st || st.code !== S.clan.code) return;
-  if (st.info && (st.info.t || 0) > (S.clan.info.t || 0)) S.clan.info = st.info;
+  if (st.info && (st.info.t || 0) > (S.clan.info.t || 0)) S.clan.info = Object.assign(st.info, S.clan.info.chief ? { chief: S.clan.info.chief } : {}); // le fondateur ne change jamais
   const me = acctCode();
   for (const id in st.roster || {}) {
     const a = S.clan.roster[id], b = st.roster[id];
@@ -6864,17 +7311,21 @@ function clanSend(m) { // client → relais, ou relais → tout le monde
 function clanBroadcast() { if (!clanNet || !clanNet.hub || !S.clan) return; const st = Object.assign(clanPack(), { online: clanOnline }); for (const c of clanNet.conns) arSend(c, { t: "state", st }); clanUI(); }
 function clanHubMsg(c, m) {
   if (!S.clan || !m) return;
+  if (typeof m !== "object") return;
+  if (m.t === "hello" && c && c._id && m.id !== c._id) return; // une connexion = un seul joueur
+  const from = c ? c._id : acctCode(); // l'auteur réel d'un ordre (exclure, infos) est la connexion, pas ce qu'elle déclare
   if (m.t === "hello") {
+    if (!clId(m.id) || (c && m.id === acctCode())) return;
     const r = S.clan.roster[m.id];
     if (r && r.kick) { arSend(c, { t: "kicked" }); return; }
     if ((!r || r.left) && clanMembers().length >= CLAN_MAX) { arSend(c, { t: "full" }); return; }
-    if (m.me) { S.clan.roster[m.id] = Object.assign({}, m.me, { left: false, t: Date.now() }); }
+    const me = clanCleanMem(m.me); if (me) { delete me.kick; S.clan.roster[m.id] = Object.assign(me, { left: false, t: Date.now() }); }
     if (c) { c._id = m.id; clanOnline[m.id] = 1; }
     if (m.clan) clanOnState(m.clan);
   } else if (m.t === "upd") clanOnState(m.clan);
-  else if (m.t === "chat" && m.msg) { S.clan.chat = (S.clan.chat || []).concat(m.msg).slice(-40); clanUI(); }
-  else if (m.t === "kick" && m.from === clanChief() && S.clan.roster[m.id]) { S.clan.roster[m.id] = Object.assign({}, S.clan.roster[m.id], { kick: true, t: Date.now() }); }
-  else if (m.t === "info" && m.from === clanChief() && m.info) { S.clan.info = m.info; }
+  else if (m.t === "chat") { const g = clanCleanMsg(m.msg); if (!g || (S.clan.chat || []).some(x => x.id === g.id)) return; S.clan.chat = (S.clan.chat || []).concat(g).slice(-40); clanUI(); }
+  else if (m.t === "kick" && from && m.from === from && from === clanChief() && clId(m.id) && m.id !== from && S.clan.roster[m.id]) { S.clan.roster[m.id] = Object.assign({}, S.clan.roster[m.id], { kick: true, t: Date.now() }); }
+  else if (m.t === "info" && from && m.from === from && from === clanChief()) { const i = clanCleanInfo(m.info); if (i) S.clan.info = Object.assign(i, { chief: S.clan.info.chief || i.chief, t: Date.now() }); }
   clanBroadcast(); save();
   const mine = S.clan.roster[acctCode()];
   if (mine && mine.kick) setTimeout(() => { clanQuit(); modal("🛡️ Clan", "Tu as été exclu du clan.", [{ t: "OK" }]); }, 400); // j'étais le relais et on m'a exclu
@@ -7002,8 +7453,9 @@ function clanJoin(code, st) {
         if (m && m.t === "full") { st("<span class='worse'>Ce clan est complet (" + CLAN_MAX + " membres).</span>"); }
         else if (m && m.t === "kicked") { st("<span class='worse'>Tu as été exclu de ce clan.</span>"); }
         else if (m && m.t === "state" && m.st && m.st.code === code) {
-          S.clan = { code, info: m.st.info, roster: m.st.roster || {}, chat: m.st.chat || [] }; S.clanC = 0; clanSelf(); save();
-          sfx("rare"); toast("🛡️ Bienvenue dans « " + S.clan.info.name + " » !");
+          const cs = clanCleanState(m.st);
+          S.clan = { code, info: cs.info || clanCleanInfo({}), roster: cs.roster, chat: cs.chat }; S.clanC = 0; clanSelf(); save();
+          sfx("rare"); toast("🛡️ Bienvenue dans « " + esc(S.clan.info.name) + " » !");
           try { peer.destroy(); } catch (e) {} clanConnect(); clanUI(); return;
         }
         try { peer.destroy(); } catch (e) {}
@@ -7027,8 +7479,49 @@ function clanSay(txt) {
   clanUI(); save();
 }
 // ---- interface ----
-const clanBadge = () => S.clan ? '<span class="clanTag" style="color:' + (CLAN_COL[S.clan.info.col] || "#ffd166") + '">' + S.clan.info.emb + " [" + S.clan.info.tag + "]</span>" : "";
+const clanBadge = () => S.clan ? '<span class="clanTag" style="color:' + (CLAN_COL[S.clan.info.col] || "#ffd166") + '">' + esc(S.clan.info.emb) + " [" + esc(S.clan.info.tag) + "]</span>" : "";
 let clanDraft = { emb: 0, col: 0 }, clanTab = "home";
+/* ===== v78.2 : classement mondial (choix A1 : tuile de l'écran titre) ===== */
+let rankData = null, rankMsg = "", rankLast = 0;
+function rankProg() { // progression envoyée : le mode le plus avancé, son record, terminé ou non
+  const pr = S.modeProg || {}, mb = S.modeBest || {}; let m = S.mode || 0;
+  for (const k in pr) if (/^\d+$/.test(k) && +k > m) m = +k;
+  const lv = Math.max(m === (S.mode || 0) ? S.maxLevel : 1, (pr[m] || {}).maxLevel || 1, mb[m] || 0);
+  return { mode: m, level: Math.min(MAX_LEVEL, Math.max(1, lv)), done: !!(S.modeDone || {})[m] };
+}
+function rankTimes() { const o = {}, st = S.modeStart || {}, fin = S.modeFin || {}; for (const k in fin) if (st[k] != null && fin[k] >= st[k]) o[k] = Math.round(fin[k] - st[k]); return o; }
+const rankTxt = (m, lv, done) => modeIcon(m) + " " + modeName(m) + (done ? " ✓" : " " + lv);
+const RANK_ERR = { pseudo: "Pseudo de 3 à 16 caractères : lettres, chiffres, espace, - ou _.", pseudo_interdit: "Ce pseudo n'est pas autorisé.", pseudo_pris: "Ce pseudo est déjà pris.",
+  pas_de_sauvegarde: "Ta partie doit d'abord être sauvée en ligne : réessaie dans une minute.", trop_tot: "Patiente une minute avant de renvoyer ton score.", incoherent: "Ta progression ne correspond pas à ta sauvegarde en ligne." };
+function rankSubmit(force) { // envoi automatique après une sauvegarde en ligne réussie (au plus toutes les 10 min) ou à l'inscription
+  if (!ONLINE || !S.rankName || (!force && Date.now() - rankLast < 600000)) return Promise.resolve(null);
+  rankLast = Date.now(); const g = rankProg();
+  return cloudRpc("brumeria_rank_submit", { p_key: cloudKey(), p_pseudo: S.rankName, p_mode: g.mode, p_level: g.level, p_done: g.done, p_cls: S.cls || null, p_race: S.race || null, p_times: rankTimes() })
+    .then(r => { if (r && !r.ok && r.err !== "trop_tot") rankMsg = RANK_ERR[r.err] || "Envoi refusé."; return r; }).catch(e => { if (/HTTP 404/.test(String(e))) rankMsg = "🛠️ Le classement arrive bientôt !"; return null; });
+}
+function rankLoad() {
+  if (!ONLINE) { rankMsg = "Le classement marche seulement sur le site du jeu."; rankUI(); return; }
+  rankMsg = "Chargement…"; rankUI();
+  Promise.all([cloudRpc("brumeria_rank_top", { p_limit: 100 }), cloudRpc("brumeria_rank_me", { p_key: cloudKey() })])
+    .then(([top, me]) => { rankData = { top: Array.isArray(top) ? top : [], me }; rankMsg = ""; rankUI(); })
+    .catch(e => { rankData = null; rankMsg = /HTTP 404/.test(String(e)) ? "🛠️ Le classement arrive bientôt !" : "Pas de connexion : impossible de charger le classement."; rankUI(); });
+}
+function rankUI() {
+  if (!$("rankPanel").classList.contains("show")) return;
+  const g = rankProg(); let h = '<div class="statsBox" style="font-size:13px">Les meilleurs chasseurs du monde, classés selon leur progression : le mode atteint, puis le record dans ce mode.<br><span style="color:#9a98ad;font-size:12px">Aucune donnée personnelle : seulement ton pseudo, ta classe et ta progression.</span></div>';
+  if (rankMsg) h += '<div class="statsBox" style="text-align:center">' + rankMsg + "</div>";
+  if (!S.rankName || $("rankPanel").dataset.edit) h += '<div class="statsBox"><b>' + (S.rankName ? "Changer de pseudo" : "Rejoindre le classement") + '</b><input id="rankName" class="rkIn" maxlength="16" placeholder="Ton pseudo" value="' + esc(S.rankName || "") + '"><button id="rankJoin" class="smallBtn" style="width:100%;padding:10px">' + (S.rankName ? "Valider" : "Rejoindre") + "</button></div>";
+  else h += '<div class="statsBox" style="display:flex;align-items:center;gap:8px"><span style="flex:1">Toi : <b>' + esc(S.rankName) + "</b> · " + rankTxt(g.mode, g.level, g.done) + (rankData && rankData.me && rankData.me.inscrit ? " · <b style='color:#ffd166'>" + (+rankData.me.rang || "?") + "<sup>e</sup></b> sur " + (+rankData.me.total || 0) : "") + '</span><button id="rankEdit" class="smallBtn">Pseudo</button></div>';
+  if (rankData) h += '<div>' + (rankData.top.length ? rankData.top.map(r => '<div class="rkRow' + (S.rankName && r.pseudo === S.rankName ? " me" : "") + '"><b class="n">' + (+r.rang || "") + '</b><span class="p">' + esc(r.pseudo) + ' <span class="c">' + esc(r.cls || "") + '</span></span><span class="m">' + rankTxt(+r.mode || 0, +r.level || 1, !!r.done) + "</span></div>").join("") : '<div class="statsBox" style="text-align:center">Personne pour l\'instant : sois le premier !</div>') + "</div>";
+  $("rankBody").innerHTML = h;
+  const j = $("rankJoin"); if (j) j.onclick = () => { const v = ($("rankName").value || "").trim().replace(/\s+/g, " ");
+    if (!/^[A-Za-z0-9À-ÖØ-öø-ÿ _-]{3,16}$/.test(v)) { rankMsg = RANK_ERR.pseudo; rankUI(); return; }
+    const old = S.rankName; S.rankName = v; delete $("rankPanel").dataset.edit; rankMsg = "Envoi…"; rankUI(); save();
+    rankLast = Date.now(); cloudSync(false).then(() => rankSubmit(true)).then(r => { if (r && (r.ok || r.err === "trop_tot")) { rankMsg = ""; rankLoad(); } else { if (r && (r.err === "pseudo" || r.err === "pseudo_interdit" || r.err === "pseudo_pris")) { S.rankName = old; $("rankPanel").dataset.edit = "1"; save(); } if (!r) rankMsg = rankMsg || "Pas de connexion : réessaie plus tard."; rankUI(); } }); };
+  const e = $("rankEdit"); if (e) e.onclick = () => { $("rankPanel").dataset.edit = "1"; rankUI(); };
+}
+function openRank() { $("rankPanel").classList.add("show"); document.body.classList.add("custOn"); rankLoad(); }
+function closeRank() { $("rankPanel").classList.remove("show"); document.body.classList.remove("custOn"); delete $("rankPanel").dataset.edit; }
 function openClan() { $("clanPanel").classList.add("show"); document.body.classList.add("custOn"); clanUI(); if (S.clan && !clanNet) clanConnect(); }
 function closeClan() { $("clanPanel").classList.remove("show"); document.body.classList.remove("custOn"); }
 const esc = t => String(t || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -7055,12 +7548,12 @@ function clanUI() {
     const tabs = [["home", "🛡️ Clan"], ["boss", "🐲 Boss" + (cbReady ? " •" : "")], ["quest", "📜 Quêtes" + (qReady ? " •" : "")], ["shop", "🛒 Boutique"], ["chat", "💬 Chat"]];
     h += '<div class="clTabs">' + tabs.map(t => '<button data-ctab="' + t[0] + '" class="' + (clanTab === t[0] ? "on" : "") + '">' + t[1] + "</button>").join("") + "</div>";
     if (clanTab === "home") {
-    h += '<div class="clHead" style="border-color:' + (CLAN_COL[I.col] || "#ffd166") + '"><div class="clEmbBig">' + I.emb + '</div><div><div class="clName" style="color:' + (CLAN_COL[I.col] || "#ffd166") + '">' + esc(I.name) + ' <small>[' + esc(I.tag) + ']</small></div><div class="clLvl">Niveau ' + l + (nx ? " · " + fmt(x) + " / " + fmt(nx) + " points" : " · MAX") + '</div><div class="xpBarIn"><i style="width:' + pc + '%"></i></div></div></div>';
+    h += '<div class="clHead" style="border-color:' + (CLAN_COL[I.col] || "#ffd166") + '"><div class="clEmbBig">' + esc(I.emb) + '</div><div><div class="clName" style="color:' + (CLAN_COL[I.col] || "#ffd166") + '">' + esc(I.name) + ' <small>[' + esc(I.tag) + ']</small></div><div class="clLvl">Niveau ' + l + (nx ? " · " + fmt(x) + " / " + fmt(nx) + " points" : " · MAX") + '</div><div class="xpBarIn"><i style="width:' + pc + '%"></i></div></div></div>';
     h += '<div class="clBonus">Bonus de clan pour tous : <b>attaque, vie et or +' + clanPct(l) + ' %</b>, <b>XP +' + fmtDec(clanXpPct(l)) + ' %</b>' + (l < CLAN_LMAX ? '<br><small>Niveau suivant : +' + clanPct(l + 1) + ' % / XP +' + fmtDec(clanXpPct(l + 1)) + ' %</small>' : "") + '</div>';
     h += '<div class="clCode">Code du clan : <b class="acctCode">' + S.clan.code + '</b> <button class="smallBtn" id="clCopy">Copier</button></div>';
     h += '<div class="clOn">' + (clanNet ? (on ? "🟢 " + on + " membre" + (on > 1 ? "s" : "") + " connecté" + (on > 1 ? "s" : "") : "🟡 Connexion…") : "⚪ Hors ligne") + ' · ' + mem.length + " / " + CLAN_MAX + " membres</div>";
     h += '<div class="secTitle"><span>👥 Membres</span><span style="font-size:11px;color:#9a98ad">tes points : ' + fmt(Math.floor(S.clanC || 0)) + "</span></div>";
-    for (const [id, m] of mem) h += '<div class="clMem' + (id === me ? " me" : "") + '"><span class="clDot' + (clanOnline[id] ? " on" : "") + '"></span><span class="clMN">' + (id === chief ? "👑 " : "") + ((RACES[m.r] || RACES.humain).ic) + " " + esc(m.n) + '<small>chasseur niv. ' + (m.lv || 1) + " · record " + fmt(m.b || 1) + (Date.now() - (m.t || 0) > 2592e6 ? " · inactif" : "") + '</small></span><b>' + fmt(m.c || 0) + " pts</b>" + (me === chief && id !== me ? '<button class="smallBtn" data-ckick="' + id + '">Exclure</button>' : "") + "</div>";
+    for (const [id, m] of mem) h += '<div class="clMem' + (id === me ? " me" : "") + '"><span class="clDot' + (clanOnline[id] ? " on" : "") + '"></span><span class="clMN">' + (id === chief ? "👑 " : "") + ((RACES[m.r] || RACES.humain).ic) + " " + esc(m.n) + '<small>chasseur niv. ' + fmt(+m.lv || 1) + " · record " + fmt(m.b || 1) + (Date.now() - (m.t || 0) > 2592e6 ? " · inactif" : "") + '</small></span><b>' + fmt(m.c || 0) + " pts</b>" + (me === chief && id !== me ? '<button class="smallBtn" data-ckick="' + id + '">Exclure</button>' : "") + "</div>";
     h += '<button class="smallBtn" id="clLeave" style="width:100%;margin:12px 0 4px;color:#ff8a8a">Quitter le clan</button>';
     }
     if (clanTab === "boss") {
@@ -7120,6 +7613,8 @@ function clanUI() {
   }
 }
 $("clanBtn").onclick = e => { e.stopPropagation(); openClan(); };
+$("rankBtn").onclick = e => { e.stopPropagation(); openRank(); };
+$("rankClose").onclick = closeRank; $("rankPanel").onclick = e => { if (e.target.id === "rankPanel") closeRank(); };
 $("clanClose").onclick = closeClan; $("clanPanel").onclick = e => { if (e.target.id === "clanPanel") closeClan(); };
 
 $("custClose").onclick = closeCust; $("custDone").onclick = closeCust;
@@ -7127,6 +7622,12 @@ $("custPanel").onclick = e => { if (e.target.id === "custPanel") closeCust(); };
 
 /* ================== NOUVEAUTÉS (journal des mises à jour) ================== */
 const NEWS = [
+  { v: 78.2, d: "Les Créatures de la Brume", l: [
+    "🌫️ <b>12 nouvelles créatures</b> rôdent maintenant dans toutes les zones : l'Esprit Errant, le Loup Spectral, le Golem Brumeux et l'Ombre Vagabonde se glissent parmi les monstres ; le Loup Déchu, le Chevalier Spectral, la Plante Corrompue et l'Œil Maudit apparaissent parmi les élites (dès la 3e zone) ; et quatre boss, le Dragon Fantôme, la Sentinelle Runique, le Monarque Voilé et l'Arbre Maudit, peuvent remplacer le boss des 10 niveaux à partir de la 6e zone.",
+    "📖 Elles ont leur section en tête du <b>Bestiaire</b> (Journal → Bestiaire) : à toi de toutes les trouver, et leurs étoiles comptent pour ton bonus d'attaque.",
+    "🏆 <b>Classement mondial</b> (bouton sur l'écran titre) : choisis un pseudo et compare ta progression avec les autres chasseurs. Aucune donnée personnelle : seulement ton pseudo, ta classe et ta progression.",
+    "⏱️ Sous chaque mode (onglet Renaissance), le jeu affiche maintenant <b>en combien de temps tu l'as terminé</b> (pour les modes commencés depuis cette mise à jour).",
+    "🛡️ <b>Sécurité et anti-triche</b> : le Clan et l'Arène sont protégés contre les messages piégés envoyés par d'autres joueurs ; reculer la date du téléphone ne redonne plus la Roue, les quêtes du jour, le coffre AFK ou les expéditions ; une sauvegarde abîmée est réparée au lieu de bloquer le jeu ; le transfert vers un autre téléphone (⚙️ Options → 🔑 Transférer ma partie) utilise un nouveau code à chaque envoi."] },
   { v: 78.1, d: "Rythme du jeu", l: [
     "⏱️ <b>Chaque difficulté a maintenant sa durée</b> : environ 3 h pour finir le Facile en utilisant tout le jeu, puis un Moyen et un Difficile plus longs (un vrai défi), et un Cauchemar long mais enfin possible à terminer.",
     "⚔️ <b>Moyen</b> : les monstres se renforcent un peu plus vite à chaque niveau. La fin du <b>Facile</b> (après le niveau 600) demande aussi un peu plus d'efforts.",
@@ -7383,7 +7884,7 @@ $("newsPanel").onclick = e => { if (e.target.id === "newsPanel") $("newsPanel").
 if ((S.seenVer || 0) >= NEWS[0].v) $("newsDot").style.display = "none";
 
 /* ================== MISES À JOUR ================== */
-const GAME_VER = 78.1, ONLINE = location.protocol.startsWith("http");
+const GAME_VER = 78.2, ONLINE = location.protocol.startsWith("http");
 let swReg = null, updAsked = false, lastUpdCheck = 0;
 if ("serviceWorker" in navigator && ONLINE) navigator.serviceWorker.register("sw.js").then(r => { swReg = r; r.update().catch(() => {}); }).catch(() => {});
 function applyUpdate() {
@@ -7406,8 +7907,9 @@ $("xpBar").onclick = () => { document.querySelector('.tab[data-p="pUpg"]').click
 setTimeout(() => checkUpdate(false), 4000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastUpdCheck > 3e5) checkUpdate(false); });
 load();
-$("acctCode").textContent = acctCode();
-cloudKey(); refreshCloud(); cloudNext = Date.now() + 8000; setInterval(cloudTick, 15000); // sauvegarde en ligne
+acctCode(); // v78.3 : le code du compte (identifiant de clan) n'est plus affiché ; le transfert a son propre code
+cloudKey(); refreshCloud(); cloudNext = Date.now() + 3000; setInterval(cloudTick, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - (cloudState().t || 0) > 60000) cloudNext = Math.min(cloudNext, Date.now() + 2000); }); // v78.3 : vraie heure reprise au retour dans le jeu // sauvegarde en ligne
 document.addEventListener("visibilitychange", () => { if (document.hidden) cloudSync(false, true); });
 setTimeout(() => { clanUI(); if (S.clan) clanConnect(); }, 2500);
 if (!S.rr39) { // v39 : nouvelles raretés. Les objets Mythiques et Divins redeviennent Légendaires (sans être supprimés)
