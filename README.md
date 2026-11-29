@@ -47,11 +47,13 @@ tu peux récupérer ta partie sur un autre téléphone. Chaque joueur a sa propr
 
 ## 🎨 Création originale
 
-Tout dans Brumeria est original : les monstres, les familiers, les décors, les icônes,
+Tout dans Brumeria est original : les monstres, les familiers, les décors,
 les sons et la musique sont dessinés et générés directement par le code du jeu.
 
-Deux exceptions : l'apparence du **chasseur** vient d'images fournies par l'auteur,
-et celle du **Seigneur du Néant** et de son arène a été créée pour le projet avec un générateur d'images (ChatGPT).
+Exceptions : l'apparence du **chasseur** vient d'images fournies par l'auteur ;
+le **Seigneur du Néant** et son arène, ainsi que les **icônes illustrées** de l'interface (v78.3),
+ont été créés pour le projet par l'auteur avec un générateur d'images (ChatGPT).
+Le jeu en ligne entre joueurs (Clan, Arène) utilise la bibliothèque libre **PeerJS** (licence MIT, voir `PEERJS_LICENSE.txt`).
 
 ---
 
