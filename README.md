@@ -3,7 +3,9 @@
 <p align="center"><b>Un jeu de chasse aux monstres tranquille, à jouer directement dans le navigateur.</b><br>
 Farme, équipe-toi, renais plus fort… et dissipe la brume, zone après zone.</p>
 
-<p align="center"><a href="https://frenchguyy.github.io/Brumeria/"><b>▶ Jouer à Brumeria</b></a></p>
+<p align="center"><a href="https://brumeria.noxrynstudio.com/brumeria.html"><b>▶ Jouer à Brumeria</b></a></p>
+
+<p align="center">🏠 <b>Brumeria a déménagé</b> chez <b>Noxryn Studio</b> : <a href="https://brumeria.noxrynstudio.com/brumeria.html">brumeria.noxrynstudio.com</a>.<br>Ouvre l'ancien lien une fois : ta partie est emmenée automatiquement, rien n'est perdu.</p>
 
 ---
 
